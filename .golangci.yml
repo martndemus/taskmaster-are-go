@@ -3,9 +3,7 @@ version: "2"
 formatters:
   enable:
     - gofmt
+    - goimports
 
 linters:
-  enable:
-    - errcheck
-    - govet
-    - staticcheck
+  default: standard
