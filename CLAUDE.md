@@ -1,0 +1,40 @@
+# CLAUDE.md
+
+## Project Status
+
+This is a Go web server project with a healthcheck endpoint. The server responds to `/healthcheck` with a `200 OK` status and "OK" body.
+
+### Current Features
+- `/healthcheck` endpoint returning 200 OK
+
+### Tech Stack
+- Go (net/http standard library)
+- No external dependencies
+
+## TDD Workflow
+
+This project follows strict Test-Driven Development:
+
+1. **Red**: Write a failing test first
+2. **Green**: Write minimal code to make the test pass
+3. **Refactor**: Clean up while keeping tests green
+
+### Running Tests
+```bash
+go test -v ./...
+```
+
+### Adding New Features
+1. Write a test in `server_test.go` that fails
+2. Run `go test` to confirm failure
+3. Implement minimal code in `server.go`
+4. Run `go test` to confirm success
+5. Refactor if needed
+
+## Documentation Directive
+
+Always ensure CLAUDE.md and README.md are updated when:
+- Adding new features or endpoints
+- Changing project structure
+- Modifying build/run instructions
+- Updating dependencies
