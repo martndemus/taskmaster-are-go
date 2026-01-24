@@ -4,25 +4,18 @@ set -e
 
 echo "Running pre-commit checks..."
 
-# Check gofmt
-echo "Checking gofmt..."
-GOFMT_OUTPUT=$(gofmt -l .)
-if [ -n "$GOFMT_OUTPUT" ]; then
-    echo "The following files are not formatted correctly:"
-    echo "$GOFMT_OUTPUT"
-    echo ""
-    echo "Run 'gofmt -w .' to fix formatting"
-    exit 1
-fi
-echo "gofmt: OK"
-
 # Run golangci-lint
 echo "Running golangci-lint..."
 if command -v golangci-lint &> /dev/null; then
+    echo "Checking formatting..."
+    golangci-lint fmt --diff
+    echo "golangci-lint fmt: OK"
+
+    echo "Running linter..."
     golangci-lint run
-    echo "golangci-lint: OK"
+    echo "golangci-lint run: OK"
 else
-    echo "Warning: golangci-lint not installed, skipping lint check"
+    echo "Warning: golangci-lint not installed, skipping lint and format checks"
     echo "Install with: go install github.com/golangci/golangci-lint/cmd/golangci-lint@latest"
 fi
 

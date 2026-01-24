@@ -18,18 +18,17 @@ jobs:
         with:
           go-version: "1.24"
 
-      - name: Check formatting
-        run: |
-          if [ -n "$(gofmt -l .)" ]; then
-            echo "The following files are not formatted correctly:"
-            gofmt -l .
-            exit 1
-          fi
-
-      - name: Run golangci-lint
+      - name: Install golangci-lint
         uses: golangci/golangci-lint-action@v6
         with:
           version: latest
+          install-only: true
+
+      - name: Check formatting
+        run: golangci-lint fmt --diff
+
+      - name: Run golangci-lint
+        run: golangci-lint run
 
   test:
     name: Test
