@@ -17,6 +17,7 @@ func HealthcheckHandler(w http.ResponseWriter, r *http.Request) {
 }
 
 func main() {
+	http.HandleFunc("/", RootHandler)
 	http.HandleFunc("/healthcheck", HealthcheckHandler)
 	log.Fatal(http.ListenAndServe(":8080", nil))
 }
