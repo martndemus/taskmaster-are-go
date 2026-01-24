@@ -36,8 +36,8 @@ go test -v ./...
 This project includes a pre-commit hook that runs before each commit to ensure code quality.
 
 ### What it checks
-- **gofmt**: Ensures all Go files are properly formatted
-- **golangci-lint**: Runs linting checks (if installed)
+- **golangci-lint fmt**: Ensures all Go files are properly formatted (if installed)
+- **golangci-lint run**: Runs linting checks (if installed)
 - **tests**: Runs the full test suite with race detection
 
 ### Installation
