@@ -31,6 +31,29 @@ go test -v ./...
 4. Run `go test` to confirm success
 5. Refactor if needed
 
+## Pre-commit Hook
+
+This project includes a pre-commit hook that runs before each commit to ensure code quality.
+
+### What it checks
+- **gofmt**: Ensures all Go files are properly formatted
+- **golangci-lint**: Runs linting checks (if installed)
+- **tests**: Runs the full test suite with race detection
+
+### Installation
+The pre-commit hook is automatically installed when starting a Claude Code session (via `.claude/settings.json` SessionStart hook).
+
+To install manually:
+```bash
+cp scripts/pre-commit .git/hooks/pre-commit
+chmod +x .git/hooks/pre-commit
+```
+
+### Running manually
+```bash
+./scripts/pre-commit
+```
+
 ## Documentation Directive
 
 Always ensure CLAUDE.md and README.md are updated when:
