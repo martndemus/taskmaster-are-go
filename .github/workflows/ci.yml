@@ -14,8 +14,8 @@ jobs:
         run: sudo apt-get install -y shellcheck
       - name: Run shellcheck
         run: |
-          find . -name "*.sh" -not -path "./.git/*" -exec shellcheck {} +
-          shellcheck scripts/pre-commit
+          find . -name "*.sh" -not -path "./.git/*" -exec shellcheck -x {} +
+          shellcheck -x scripts/pre-commit
   golangci:
     name: lint
     runs-on: ubuntu-latest

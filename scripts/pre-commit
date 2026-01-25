@@ -2,17 +2,25 @@
 
 set -e
 
-# Add Go bin to PATH for tools installed via 'go install'
-GOPATH_BIN="$(go env GOPATH)/bin"
-export PATH="$PATH:$GOPATH_BIN"
+# Get the project root directory (works from both scripts/ and .git/hooks/)
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+if [[ "$SCRIPT_DIR" == *".git/hooks"* ]]; then
+    PROJECT_DIR="$(cd "$SCRIPT_DIR/../.." && pwd)"
+else
+    PROJECT_DIR="$(cd "$SCRIPT_DIR/.." && pwd)"
+fi
+
+# Ensure Go bin is in PATH
+# shellcheck source=ensure-go-bin-path.sh
+source "$PROJECT_DIR/scripts/ensure-go-bin-path.sh"
 
 echo "Running pre-commit checks..."
 
-# Run shellcheck on shell scripts
+# Run shellcheck on shell scripts (-x to follow sources)
 echo "Running shellcheck..."
 if command -v shellcheck &> /dev/null; then
-    find . -name "*.sh" -not -path "./.git/*" -exec shellcheck {} +
-    shellcheck scripts/pre-commit
+    find . -name "*.sh" -not -path "./.git/*" -exec shellcheck -x {} +
+    shellcheck -x scripts/pre-commit
     echo "shellcheck: OK"
 else
     echo "Error: shellcheck not installed"

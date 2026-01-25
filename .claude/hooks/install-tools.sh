@@ -2,15 +2,16 @@
 
 # SessionStart hook to install required Go tools if not present
 
-GOPATH=$(go env GOPATH 2>/dev/null || echo "$HOME/go")
-GOBIN="$GOPATH/bin"
+# Ensure Go bin is in PATH
+# shellcheck source=../../scripts/ensure-go-bin-path.sh
+source "$CLAUDE_PROJECT_DIR/scripts/ensure-go-bin-path.sh"
 
 # Install Go tools if not already installed
 install_if_missing() {
   local tool_name="$1"
   local install_path="$2"
 
-  if ! command -v "$tool_name" >/dev/null 2>&1 && [ ! -x "$GOBIN/$tool_name" ]; then
+  if ! command -v "$tool_name" >/dev/null 2>&1; then
     echo "Installing $tool_name..."
     go install "$install_path" 2>&1
   fi
