@@ -16,63 +16,26 @@ source "$PROJECT_DIR/scripts/ensure-go-bin-path.sh"
 
 echo "Running pre-commit checks..."
 
-# Run shellcheck on shell scripts (-x to follow sources)
-echo "Running shellcheck..."
-if command -v shellcheck &> /dev/null; then
-    find . -name "*.sh" -not -path "./.git/*" -exec shellcheck -x {} +
-    shellcheck -x scripts/pre-commit
-    echo "shellcheck: OK"
-else
-    echo "Error: shellcheck not installed"
-    echo "Install with: apt install shellcheck (or brew install shellcheck on macOS)"
-    exit 1
-fi
+# Run shellcheck on shell scripts
+"$PROJECT_DIR/scripts/check-shellcheck.sh"
+
+# Run golangci-lint fmt
+"$PROJECT_DIR/scripts/check-golangci-fmt.sh"
 
 # Run golangci-lint
-echo "Running golangci-lint..."
-if command -v golangci-lint &> /dev/null; then
-    echo "Formatting Go files..."
-    golangci-lint fmt
-    echo "golangci-lint fmt: OK"
-
-    echo "Running linter..."
-    golangci-lint run
-    echo "golangci-lint run: OK"
-else
-    echo "Error: golangci-lint not installed"
-    echo "Install with: go install github.com/golangci/golangci-lint/cmd/golangci-lint@latest"
-    exit 1
-fi
+"$PROJECT_DIR/scripts/check-golangci-lint.sh"
 
 # Run yamlfmt for YAML files
-echo "Formatting YAML files..."
-if command -v yamlfmt &> /dev/null; then
-    yamlfmt .
-    echo "yamlfmt: OK"
-else
-    echo "Error: yamlfmt not installed"
-    echo "Install with: go install github.com/google/yamlfmt/cmd/yamlfmt@latest"
-    exit 1
-fi
+"$PROJECT_DIR/scripts/check-yamlfmt.sh"
 
 # Run markdownfmt for Markdown files
-echo "Formatting Markdown files..."
-if command -v markdownfmt &> /dev/null; then
-    find . -name "*.md" -not -path "./.git/*" -exec markdownfmt -w {} \;
-    echo "markdownfmt: OK"
-else
-    echo "Error: markdownfmt not installed"
-    echo "Install with: go install github.com/shurcooL/markdownfmt@latest"
-    exit 1
-fi
+"$PROJECT_DIR/scripts/check-markdownfmt.sh"
 
 # Stage any formatting changes
 git add -u
 
 # Run tests
-echo "Running tests..."
-go test -v -race ./...
-echo "Tests: OK"
+"$PROJECT_DIR/scripts/check-tests.sh"
 
 echo ""
 echo "All pre-commit checks passed!"
