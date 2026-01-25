@@ -74,7 +74,17 @@ The pre-commit hook is automatically installed when starting a Claude Code sessi
 
 ### Go Tools PATH Setup
 
-A SessionStart hook (`.claude/hooks/setup-env.sh`) automatically adds the Go bin path (`$GOPATH/bin`) to the environment. This ensures that Go tools installed via `go install` (like golangci-lint, yamlfmt, and markdownfmt) are available in Claude Code sessions.
+The script `scripts/ensure-go-bin-path.sh` provides centralized Go bin path management:
+
+-	Checks if `$GOPATH/bin` is already in PATH
+-	Adds it only if needed (avoids duplicates)
+-	Can be sourced by shell scripts or called with `--export` for env files
+
+This script is used by:
+
+-	`.claude/hooks/setup-env.sh` - Adds Go bin to Claude Code environment
+-	`.claude/hooks/install-tools.sh` - Ensures PATH is set before checking for tools
+-	`scripts/pre-commit` - Ensures Go tools are available during commit
 
 ### Shellcheck Auto-Installation
 

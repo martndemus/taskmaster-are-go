@@ -4,8 +4,10 @@
 # This ensures Go tools installed via 'go install' are available
 
 if [ -n "$CLAUDE_ENV_FILE" ]; then
-  GOPATH=$(go env GOPATH 2>/dev/null || echo "$HOME/go")
-  echo "export PATH=\"\$PATH:$GOPATH/bin\"" >> "$CLAUDE_ENV_FILE"
+  SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+  PROJECT_DIR="$(cd "$SCRIPT_DIR/../.." && pwd)"
+
+  "$PROJECT_DIR/scripts/ensure-go-bin-path.sh" --export >> "$CLAUDE_ENV_FILE"
 fi
 
 exit 0
