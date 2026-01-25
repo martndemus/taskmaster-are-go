@@ -3,9 +3,22 @@
 set -e
 
 # Add Go bin to PATH for tools installed via 'go install'
-export PATH="$PATH:$(go env GOPATH)/bin"
+GOPATH_BIN="$(go env GOPATH)/bin"
+export PATH="$PATH:$GOPATH_BIN"
 
 echo "Running pre-commit checks..."
+
+# Run shellcheck on shell scripts
+echo "Running shellcheck..."
+if command -v shellcheck &> /dev/null; then
+    find . -name "*.sh" -not -path "./.git/*" -exec shellcheck {} +
+    shellcheck scripts/pre-commit
+    echo "shellcheck: OK"
+else
+    echo "Error: shellcheck not installed"
+    echo "Install with: apt install shellcheck (or brew install shellcheck on macOS)"
+    exit 1
+fi
 
 # Run golangci-lint
 echo "Running golangci-lint..."

@@ -45,6 +45,7 @@ This project includes a pre-commit hook that runs before each commit to ensure c
 
 ### What it does
 
+-	**shellcheck**: Lints shell scripts for common issues
 -	**golangci-lint fmt**: Automatically formats all Go files
 -	**golangci-lint run**: Runs linting checks
 -	**yamlfmt**: Automatically formats all YAML files
@@ -57,6 +58,10 @@ This project includes a pre-commit hook that runs before each commit to ensure c
 Install the following tools before committing:
 
 ```bash
+# shellcheck (OS-specific)
+# Ubuntu/Debian: apt install shellcheck
+# macOS: brew install shellcheck
+
 go install github.com/golangci/golangci-lint/cmd/golangci-lint@latest
 go install github.com/google/yamlfmt/cmd/yamlfmt@latest
 go install github.com/shurcooL/markdownfmt@latest
