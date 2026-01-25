@@ -14,6 +14,26 @@ fi
 # shellcheck source=ensure-go-bin-path.sh
 source "$PROJECT_DIR/scripts/ensure-go-bin-path.sh"
 
+# Stash unstaged and untracked files to test only what's being committed
+STASH_NAME="pre-commit-$(date +%s)"
+STASH_CREATED=false
+
+# Check if there are unstaged changes or untracked files to stash
+if ! git diff --quiet || [ -n "$(git ls-files --others --exclude-standard)" ]; then
+    echo "Stashing unstaged and untracked files..."
+    git stash push --keep-index --include-untracked -m "$STASH_NAME" --quiet
+    STASH_CREATED=true
+fi
+
+# Function to restore stash on exit (success or failure)
+cleanup() {
+    if [ "$STASH_CREATED" = true ]; then
+        echo "Restoring stashed changes..."
+        git stash pop --quiet
+    fi
+}
+trap cleanup EXIT
+
 echo "Running pre-commit checks..."
 
 # Run shellcheck on shell scripts

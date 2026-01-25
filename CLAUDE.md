@@ -45,6 +45,7 @@ This project includes a pre-commit hook that runs before each commit to ensure c
 
 ### What it does
 
+-	**Stashes unstaged/untracked files**: Before running checks, any unstaged changes and untracked files are stashed to ensure only staged changes are validated. The stash is automatically restored after checks complete (even on failure).
 -	**shellcheck**: Lints shell scripts for common issues
 -	**golangci-lint fmt**: Automatically formats all Go files
 -	**golangci-lint run**: Runs linting checks
