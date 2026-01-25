@@ -1,71 +1,100 @@
-# CLAUDE.md
+CLAUDE.md
+=========
 
-## Project Status
+Project Status
+--------------
 
 This is a Go web server project with a healthcheck endpoint. The server responds to `/healthcheck` with a `200 OK` status and "OK" body.
 
 ### Current Features
-- `/healthcheck` endpoint returning 200 OK
+
+-	`/healthcheck` endpoint returning 200 OK
 
 ### Tech Stack
-- Go (net/http standard library)
-- No external dependencies
 
-## TDD Workflow
+-	Go (net/http standard library)
+-	No external dependencies
+
+TDD Workflow
+------------
 
 This project follows strict Test-Driven Development:
 
-1. **Red**: Write a failing test first
-2. **Green**: Write minimal code to make the test pass
-3. **Refactor**: Clean up while keeping tests green
+1.	**Red**: Write a failing test first
+2.	**Green**: Write minimal code to make the test pass
+3.	**Refactor**: Clean up while keeping tests green
 
 ### Running Tests
+
 ```bash
 go test -v ./...
 ```
 
 ### Adding New Features
-1. Write a test in `server_test.go` that fails
-2. Run `go test` to confirm failure
-3. Implement minimal code in `server.go`
-4. Run `go test` to confirm success
-5. Refactor if needed
 
-## Pre-commit Hook
+1.	Write a test in `server_test.go` that fails
+2.	Run `go test` to confirm failure
+3.	Implement minimal code in `server.go`
+4.	Run `go test` to confirm success
+5.	Refactor if needed
+
+Pre-commit Hook
+---------------
 
 This project includes a pre-commit hook that runs before each commit to ensure code quality.
 
-### What it checks
-- **golangci-lint fmt**: Ensures all Go files are properly formatted (if installed)
-- **golangci-lint run**: Runs linting checks (if installed)
-- **tests**: Runs the full test suite with race detection
+### What it does
+
+-	**golangci-lint fmt**: Automatically formats all Go files
+-	**golangci-lint run**: Runs linting checks
+-	**yamlfmt**: Automatically formats all YAML files
+-	**markdownfmt**: Automatically formats all Markdown files
+-	**git add -u**: Stages formatting changes
+-	**tests**: Runs the full test suite with race detection
+
+### Required Tools
+
+Install the following tools before committing:
+
+```bash
+go install github.com/golangci/golangci-lint/cmd/golangci-lint@latest
+go install github.com/google/yamlfmt/cmd/yamlfmt@latest
+go install github.com/shurcooL/markdownfmt@latest
+```
 
 ### Installation
+
 The pre-commit hook is automatically installed when starting a Claude Code session (via `.claude/settings.json` SessionStart hook).
 
 To install manually:
+
 ```bash
 cp scripts/pre-commit .git/hooks/pre-commit
 chmod +x .git/hooks/pre-commit
 ```
 
 ### Running manually
+
 ```bash
 ./scripts/pre-commit
 ```
 
-## Documentation Directive
+Documentation Directive
+-----------------------
 
 Always ensure CLAUDE.md and README.md are updated when:
-- Adding new features or endpoints
-- Changing project structure
-- Modifying build/run instructions
-- Updating dependencies
 
-## Dependency Version Directive
+-	Adding new features or endpoints
+-	Changing project structure
+-	Modifying build/run instructions
+-	Updating dependencies
+
+Dependency Version Directive
+----------------------------
 
 When installing or adding dependencies:
-- **Never install versions from memory** - LLM knowledge of version numbers is almost always outdated
-- Always look up the latest version using official sources (package registry, documentation, or web search) before specifying a version
-- Prefer letting the package manager resolve the latest version automatically when possible (e.g., `go get package` without a version, `npm install package` without a version)
-- For Go specifically: use `go get package@latest` to ensure the latest version is fetched
+
+-	**Never install versions from memory** - LLM knowledge of version numbers is almost always outdated
+-	Always look up the latest version using official sources (package registry, documentation, or web search) before specifying a version
+-	Prefer letting the package manager resolve the latest version automatically when possible (e.g., `go get package` without a version, `npm install package` without a version)
+-	For Go specifically: use `go get package@latest` to ensure the latest version is fetched

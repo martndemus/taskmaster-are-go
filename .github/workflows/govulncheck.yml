@@ -1,13 +1,11 @@
 name: Vulnerability Check
-
 on:
   push:
     branches: [main]
   pull_request:
     branches: [main]
   schedule:
-    - cron: '0 0 * * *'  # Daily vulnerability check
-
+    - cron: '0 0 * * *' # Daily vulnerability check
 jobs:
   govulncheck:
     name: govulncheck
