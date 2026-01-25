@@ -58,7 +58,8 @@ This project includes a pre-commit hook that runs before each commit to ensure c
 Install the following tools before committing:
 
 ```bash
-# shellcheck (OS-specific)
+# shellcheck - auto-installed via SessionStart hook in Claude Code sessions
+# For manual installation:
 # Ubuntu/Debian: apt install shellcheck
 # macOS: brew install shellcheck
 
@@ -74,6 +75,10 @@ The pre-commit hook is automatically installed when starting a Claude Code sessi
 ### Go Tools PATH Setup
 
 A SessionStart hook (`.claude/hooks/setup-env.sh`) automatically adds the Go bin path (`$GOPATH/bin`) to the environment. This ensures that Go tools installed via `go install` (like golangci-lint, yamlfmt, and markdownfmt) are available in Claude Code sessions.
+
+### Shellcheck Auto-Installation
+
+A SessionStart hook (`.claude/hooks/install-shellcheck.sh`) automatically installs shellcheck via apt-get on session startup. This runs without sudo, intended for container/codespace environments where the user has direct package management access.
 
 To install manually:
 
