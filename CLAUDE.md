@@ -88,3 +88,13 @@ Always ensure CLAUDE.md and README.md are updated when:
 -	Changing project structure
 -	Modifying build/run instructions
 -	Updating dependencies
+
+Dependency Version Directive
+----------------------------
+
+When installing or adding dependencies:
+
+-	**Never install versions from memory** - LLM knowledge of version numbers is almost always outdated
+-	Always look up the latest version using official sources (package registry, documentation, or web search) before specifying a version
+-	Prefer letting the package manager resolve the latest version automatically when possible (e.g., `go get package` without a version, `npm install package` without a version)
+-	For Go specifically: use `go get package@latest` to ensure the latest version is fetched
