@@ -2,12 +2,9 @@
 
 # SessionStart hook to install required Go tools if not present
 
-SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-PROJECT_DIR="$(cd "$SCRIPT_DIR/../.." && pwd)"
-
 # Ensure Go bin is in PATH
 # shellcheck source=../../scripts/ensure-go-bin-path.sh
-source "$PROJECT_DIR/scripts/ensure-go-bin-path.sh"
+source "$CLAUDE_PROJECT_DIR/scripts/ensure-go-bin-path.sh"
 
 # Install Go tools if not already installed
 install_if_missing() {
