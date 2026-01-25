@@ -66,6 +66,10 @@ go install github.com/shurcooL/markdownfmt@latest
 
 The pre-commit hook is automatically installed when starting a Claude Code session (via `.claude/settings.json` SessionStart hook).
 
+### Go Tools PATH Setup
+
+A SessionStart hook (`.claude/hooks/setup-env.sh`) automatically adds the Go bin path (`$GOPATH/bin`) to the environment. This ensures that Go tools installed via `go install` (like golangci-lint, yamlfmt, and markdownfmt) are available in Claude Code sessions.
+
 To install manually:
 
 ```bash
