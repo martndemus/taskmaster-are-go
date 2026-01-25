@@ -1,11 +1,9 @@
 name: Go CI
-
 on:
   push:
     branches: [main]
   pull_request:
     branches: [main]
-
 jobs:
   golangci:
     name: lint
@@ -19,16 +17,13 @@ jobs:
         uses: golangci/golangci-lint-action@v9
         with:
           version: v2.6
-
   test:
     name: Test
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
-
       - uses: actions/setup-go@v6
         with:
           go-version: stable
-
       - name: Run tests
         run: go test -v -race ./...
