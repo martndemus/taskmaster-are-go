@@ -36,14 +36,9 @@ trap cleanup EXIT
 
 echo "Running pre-commit checks..."
 
-# Run shellcheck on shell scripts
-"$PROJECT_DIR/scripts/check-shellcheck.sh"
-
+# === FORMATTERS ===
 # Run golangci-lint fmt
 "$PROJECT_DIR/scripts/check-golangci-fmt.sh"
-
-# Run golangci-lint
-"$PROJECT_DIR/scripts/check-golangci-lint.sh"
 
 # Run yamlfmt for YAML files
 "$PROJECT_DIR/scripts/check-yamlfmt.sh"
@@ -54,6 +49,14 @@ echo "Running pre-commit checks..."
 # Stage any formatting changes
 git add -u
 
+# === LINTERS ===
+# Run shellcheck on shell scripts
+"$PROJECT_DIR/scripts/check-shellcheck.sh"
+
+# Run golangci-lint
+"$PROJECT_DIR/scripts/check-golangci-lint.sh"
+
+# === TESTS ===
 # Run tests
 "$PROJECT_DIR/scripts/check-tests.sh"
 
