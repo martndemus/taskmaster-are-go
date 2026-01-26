@@ -21,10 +21,4 @@ install_if_missing "golangci-lint" "github.com/golangci/golangci-lint/cmd/golang
 install_if_missing "yamlfmt" "github.com/google/yamlfmt/cmd/yamlfmt@latest"
 install_if_missing "markdownfmt" "github.com/shurcooL/markdownfmt@latest"
 
-# Install beads if not already installed
-if ! command -v bd >/dev/null 2>&1; then
-  echo "Installing beads..."
-  curl -fsSL https://raw.githubusercontent.com/steveyegge/beads/main/scripts/install.sh | bash
-fi
-
 exit 0
