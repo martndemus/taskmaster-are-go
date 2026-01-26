@@ -97,12 +97,52 @@ install_shellcheck() {
 
 install_shellcheck
 
-# Install pre-commit hook
+# Install beads (issue tracking)
+install_beads() {
+    if command -v bd &> /dev/null; then
+        echo "✓ beads (bd) is already installed"
+        return 0
+    fi
+
+    echo "Installing beads..."
+
+    if curl -fsSL https://raw.githubusercontent.com/steveyegge/beads/main/scripts/install.sh | bash; then
+        echo "✓ beads installed successfully"
+        return 0
+    fi
+
+    echo "Error: Could not install beads automatically." >&2
+    echo "" >&2
+    echo "Please install beads manually from:" >&2
+    echo "  https://github.com/steveyegge/beads" >&2
+    echo "" >&2
+    exit 1
+}
+
+install_beads
+
+# Initialize beads if not already initialized
+if [ ! -d "$PROJECT_DIR/.beads" ]; then
+    echo "Initializing beads..."
+    (cd "$PROJECT_DIR" && bd init --chain)
+    echo "✓ beads initialized"
+else
+    echo "✓ beads already initialized"
+fi
+
+# Install pre-commit hook (beads hooks chain with this)
 echo ""
 echo "Installing pre-commit hook..."
-cp "$PROJECT_DIR/scripts/pre-commit" "$PROJECT_DIR/.git/hooks/pre-commit"
-chmod +x "$PROJECT_DIR/.git/hooks/pre-commit"
-echo "✓ Pre-commit hook installed"
+if [ -f "$PROJECT_DIR/.git/hooks/pre-commit.old" ]; then
+    # beads renamed our hook, update it
+    cp "$PROJECT_DIR/scripts/pre-commit" "$PROJECT_DIR/.git/hooks/pre-commit.old"
+    chmod +x "$PROJECT_DIR/.git/hooks/pre-commit.old"
+    echo "✓ Pre-commit hook updated (chained with beads)"
+else
+    cp "$PROJECT_DIR/scripts/pre-commit" "$PROJECT_DIR/.git/hooks/pre-commit"
+    chmod +x "$PROJECT_DIR/.git/hooks/pre-commit"
+    echo "✓ Pre-commit hook installed"
+fi
 
 echo ""
 echo "Setup complete! All development tools are installed."
