@@ -20,5 +20,6 @@ install_if_missing() {
 install_if_missing "golangci-lint" "github.com/golangci/golangci-lint/cmd/golangci-lint@latest"
 install_if_missing "yamlfmt" "github.com/google/yamlfmt/cmd/yamlfmt@latest"
 install_if_missing "markdownfmt" "github.com/shurcooL/markdownfmt@latest"
+install_if_missing "bd" "github.com/steveyegge/beads/cmd/bd@latest"
 
 exit 0
