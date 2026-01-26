@@ -154,6 +154,17 @@ Landing the Plane (Session Completion)
 -	NEVER say "ready to push when you are" - YOU must push
 -	If push fails, resolve and retry until it succeeds
 
+Architecture Decision Log
+-------------------------
+
+Architectural decisions are documented in `docs/ADL` using Architecture Decision Records (ADRs).
+
+-	ADRs are numbered sequentially (`0000-`, `0001-`, etc.)
+-	ADRs are **immutable** - only minor corrections or dated addendums are allowed
+-	See [ADR-0000](../docs/ADL/0000-architecture-decision-log.md) for the full ADL policy
+
+When making significant architectural decisions, create a new ADR to document the context, decision, and consequences.
+
 Documentation Directive
 -----------------------
 
