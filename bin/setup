@@ -44,8 +44,7 @@ source "$PROJECT_DIR/scripts/ensure-go-bin-path.sh"
 # Install pre-commit hook
 echo ""
 echo "Installing pre-commit hook..."
-cp "$PROJECT_DIR/scripts/pre-commit" "$PROJECT_DIR/.git/hooks/pre-commit"
-chmod +x "$PROJECT_DIR/.git/hooks/pre-commit"
+ln -sf ../../scripts/pre-commit "$PROJECT_DIR/.git/hooks/pre-commit"
 echo "✓ Pre-commit hook installed"
 
 echo ""
