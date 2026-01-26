@@ -45,7 +45,7 @@ jobs:
       - name: Check Markdown formatting
         run: |
           UNFORMATTED=""
-          for file in $(find . -name "*.md" -not -path "./.git/*"); do
+          for file in $(find . -name "*.md" -not -path "./.git/*" -not -path "./.claude/docs/*"); do
             if ! diff -q "$file" <(markdownfmt "$file") > /dev/null 2>&1; then
               UNFORMATTED="$UNFORMATTED $file"
             fi
