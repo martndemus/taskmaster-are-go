@@ -68,6 +68,7 @@ This installs:
 -	yamlfmt
 -	markdownfmt
 -	shellcheck
+-	beads (bd) - issue tracking
 
 ### Installation
 
@@ -104,6 +105,34 @@ chmod +x .git/hooks/pre-commit
 ```bash
 ./scripts/pre-commit
 ```
+
+Beads Issue Tracking
+--------------------
+
+This project uses [beads](https://github.com/steveyegge/beads) for issue tracking and AI assistant integration.
+
+### Commands
+
+-	`bd list` - List issues
+-	`bd new` - Create a new issue
+-	`bd show <id>` - Show issue details
+-	`bd close <id>` - Close an issue
+-	`bd doctor` - Check beads health
+
+### Git Hooks
+
+Beads installs git hooks that chain with the existing pre-commit hook:
+
+-	**pre-commit**: Syncs beads state before commit
+-	**pre-push**: Ensures beads state is synchronized
+-	**prepare-commit-msg**: Can add issue references to commits
+-	**post-merge/post-checkout**: Updates beads state after git operations
+
+### Configuration
+
+-	Database: `.beads/beads.db` (SQLite)
+-	Config: `.beads/config.yaml`
+-	Issue prefix: `taskmaster-are-go`
 
 Documentation Directive
 -----------------------
