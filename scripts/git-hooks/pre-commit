@@ -57,8 +57,11 @@ git add -u
 "$PROJECT_DIR/scripts/check-golangci-lint.sh"
 
 # === TESTS ===
-# Run tests
+# Run unit tests
 "$PROJECT_DIR/scripts/check-tests.sh"
+
+# Run integration tests
+"$PROJECT_DIR/scripts/check-integration-tests.sh"
 
 echo ""
 echo "All pre-commit checks passed!"
