@@ -40,16 +40,25 @@ Use `httptest.NewServer` to spin up an actual HTTP server for each test. This te
 -	Redirect handling
 -	Header processing
 
-### 2. Fluent Assertion API
+### 2. Standalone Helper Functions
 
-Provide a chainable, fluent API for test assertions that reads like a specification:
+Provide simple helper functions that follow Go conventions (`t *testing.T` as first argument) rather than a fluent/chainable API:
 
 ```go
-client.Get("/tasks/new").
-	ExpectStatus(http.StatusOK).
-	ParseHTML().
-	ExpectSelector(`form[action="/tasks"]`)
+resp := httpGet(t, server, "/tasks/new")
+expectStatus(t, resp, http.StatusOK)
+
+doc := parseHTML(t, resp)
+expectSelector(t, doc, "h1", withText("Create New Task"))
+expectSelector(t, doc, `form[action="/tasks"]`, withAttr("method", "POST"))
 ```
+
+This approach:
+
+-	Keeps control flow explicit and visible
+-	Uses familiar Go patterns (no custom API to learn)
+-	Allows mixing with any Go code naturally
+-	Makes test failures easy to trace
 
 ### 3. CSS Selector-Based HTML Assertions
 
@@ -60,30 +69,33 @@ Use CSS selectors (via goquery) for HTML assertions instead of string matching. 
 -	Allows precise element targeting by attributes, classes, and structure
 -	Leverages familiar web development patterns
 
-### 4. Separation of Test Concerns
+### 4. Functional Options for Selector Assertions
 
-Structure test helpers into distinct responsibilities:
+Use functional options to compose selector assertions:
 
--	**TestClient**: HTTP request execution and server lifecycle
--	**Response**: Status, header, and redirect assertions
--	**HTMLDocument**: CSS selector queries on parsed HTML
--	**Selection**: Element-level assertions (text, attributes, count)
+```go
+expectSelector(t, doc, "form", withAttr("action", "/tasks"), withAttr("method", "POST"))
+expectSelector(t, doc, "input#title", withAttr("name", "title"), hasAttr("required"))
+```
+
+This keeps assertions readable while allowing multiple checks on a single element.
 
 Consequences
 ------------
 
 **Benefits:**
 
--	Tests read like user stories, improving documentation value
+-	Tests read clearly with explicit control flow
 -	HTML assertions survive template refactoring if semantic structure is preserved
 -	Full HTTP stack is tested, catching integration issues early
--	The fluent API guides test authors toward consistent patterns
+-	Helper functions are simple to understand and extend
+-	No learning curve beyond standard Go testing
 
 **Trade-offs:**
 
 -	Adds goquery as a test dependency
 -	Integration tests are slower than unit tests (real HTTP overhead)
--	Requires maintaining test helper code alongside production code
+-	Slightly more verbose than fluent APIs
 
 **Guidance:**
 
