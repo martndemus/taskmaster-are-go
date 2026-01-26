@@ -44,272 +44,272 @@ bash theme={null} claude
 > give me an overview of this codebase
 >
 > ```
-> > ```
->
-> </Step>
->
-> <Step title="Dive deeper into specific components">
->
-> ```
->
-> ```
->
-> > explain the main architecture patterns used here
+> > > > ```
+> > >
+> > > </Step>
+> > >
+> > > <Step title="Dive deeper into specific components">
+> > >
+> > > ```
+> > >
+> > > ```
+> > >
+> > > > explain the main architecture patterns used here
+> > > >
+> > > > ```
+> > > >
+> > > > ```
+> > > >
+> > > > what are the key data models?
+> > > >
+> > > > ```
+> > > >
+> > > > ```
+> > > >
+> > > > how is authentication handled?
+> > > >
+> > > > ```
+> > > > ```
+> > >
+> > > </Step> </Steps>
+> > >
+> > > <Tip> Tips:
+> > >
+> > > -   Start with broad questions, then narrow down to specific areas
+> > > -   Ask about coding conventions and patterns used in the project
+> > > -   Request a glossary of project-specific terms</Tip>
+> > >
+> > > ### Find relevant code
+> > >
+> > > Suppose you need to locate code related to a specific feature or functionality.
+> > >
+> > > <Steps> <Step title="Ask Claude to find relevant files">
+> > >
+> > > ```
+> > >
+> > > ```
+> > >
+> > > > find the files that handle user authentication
+> > > >
+> > > > ```
+> > > > ```
+> > >
+> > > </Step>
+> > >
+> > > <Step title="Get context on how components interact">
+> > >
+> > > ```
+> > >
+> > > ```
+> > >
+> > > > how do these authentication files work together?
+> > > >
+> > > > ```
+> > > > ```
+> > >
+> > > </Step>
+> > >
+> > > <Step title="Understand the execution flow">
+> > >
+> > > ```
+> > >
+> > > ```
+> > >
+> > > > trace the login process from front-end to database
+> > > >
+> > > > ```
+> > > > ```
+> > >
+> > > </Step> </Steps>
+> > >
+> > > <Tip> Tips:
+> > >
+> > > -   Be specific about what you're looking for
+> > > -   Use domain language from the project
+> > > -   Install a [code intelligence plugin](/en/discover-plugins#code-intelligence) for your language to give Claude precise "go to definition" and "find references" navigation</Tip>
+> > >
+> > > ---
+> > >
+> > > Fix bugs efficiently
+> > > --------------------
+> > >
+> > > Suppose you've encountered an error message and need to find and fix its source.
+> > >
+> > > <Steps> <Step title="Share the error with Claude">
+> > >
+> > > ```
+> > >
+> > > ```
+> > >
+> > > > I'm seeing an error when I run npm test
+> > > >
+> > > > ```
+> > > > ```
+> > >
+> > > </Step>
+> > >
+> > > <Step title="Ask for fix recommendations">
+> > >
+> > > ```
+> > >
+> > > ```
+> > >
+> > > > suggest a few ways to fix the @ts-ignore in user.ts
+> > > >
+> > > > ```
+> > > > ```
+> > >
+> > > </Step>
+> > >
+> > > <Step title="Apply the fix">
+> > >
+> > > ```
+> > >
+> > > ```
+> > >
+> > > > update user.ts to add the null check you suggested
+> > > >
+> > > > ```
+> > > > ```
+> > >
+> > > </Step> </Steps>
+> > >
+> > > <Tip> Tips:
+> > >
+> > > -   Tell Claude the command to reproduce the issue and get a stack trace
+> > > -   Mention any steps to reproduce the error
+> > > -   Let Claude know if the error is intermittent or consistent</Tip>
+> > >
+> > > ---
+> > >
+> > > Refactor code
+> > > -------------
+> > >
+> > > Suppose you need to update old code to use modern patterns and practices.
+> > >
+> > > <Steps> <Step title="Identify legacy code for refactoring">
+> > >
+> > > ```
+> > >
+> > > ```
+> > >
+> > > > find deprecated API usage in our codebase
+> > > >
+> > > > ```
+> > > > ```
+> > >
+> > > </Step>
+> > >
+> > > <Step title="Get refactoring recommendations">
+> > >
+> > > ```
+> > >
+> > > ```
+> > >
+> > > > suggest how to refactor utils.js to use modern JavaScript features
+> > > >
+> > > > ```
+> > > > ```
+> > >
+> > > </Step>
+> > >
+> > > <Step title="Apply the changes safely">
+> > >
+> > > ```
+> > >
+> > > ```
+> > >
+> > > > refactor utils.js to use ES2024 features while maintaining the same behavior
+> > > >
+> > > > ```
+> > > > ```
+> > >
+> > > </Step>
+> > >
+> > > <Step title="Verify the refactoring">
+> > >
+> > > ```
+> > >
+> > > ```
+> > >
+> > > > run tests for the refactored code
+> > > >
+> > > > ```
+> > > > ```
+> > >
+> > > </Step> </Steps>
+> > >
+> > > <Tip> Tips:
+> > >
+> > > -   Ask Claude to explain the benefits of the modern approach
+> > > -   Request that changes maintain backward compatibility when needed
+> > > -   Do refactoring in small, testable increments</Tip>
+> > >
+> > > ---
+> > >
+> > > Use specialized subagents
+> > > -------------------------
+> > >
+> > > Suppose you want to use specialized AI subagents to handle specific tasks more effectively.
+> > >
+> > > <Steps> <Step title="View available subagents">
+> > >
+> > > ```
+> > >
+> > > ```
+> > >
+> > > > /agents
+> > > >
+> > > > ```
+> > > >
+> > > > This shows all available subagents and lets you create new ones.
+> > > > ```
+> > >
+> > > </Step>
+> > >
+> > > <Step title="Use subagents automatically">
+> > >
+> > > ```
+> > >
+> > > Claude Code automatically delegates appropriate tasks to specialized subagents:
 > >
 > > ```
 > >
-> > ```
-> >
-> > what are the key data models?
+> > review my recent code changes for security issues
 > >
 > > ```
+> > >
+> > > ```
+> > >
+> > > run all tests and fix any failures
+> > >
+> > > ```
+> > > ```
+> >
+> > </Step>
+> >
+> > <Step title="Explicitly request specific subagents">
 > >
 > > ```
-> >
-> > how is authentication handled?
-> >
-> > ```
-> > ```
->
-> </Step> </Steps>
->
-> <Tip> Tips:
->
-> -   Start with broad questions, then narrow down to specific areas
-> -   Ask about coding conventions and patterns used in the project
-> -   Request a glossary of project-specific terms</Tip>
->
-> ### Find relevant code
->
-> Suppose you need to locate code related to a specific feature or functionality.
->
-> <Steps> <Step title="Ask Claude to find relevant files">
 >
 > ```
 >
-> ```
->
-> > find the files that handle user authentication
-> >
-> > ```
-> > ```
->
-> </Step>
->
-> <Step title="Get context on how components interact">
->
-> ```
->
-> ```
->
-> > how do these authentication files work together?
-> >
-> > ```
-> > ```
->
-> </Step>
->
-> <Step title="Understand the execution flow">
->
-> ```
->
-> ```
->
-> > trace the login process from front-end to database
-> >
-> > ```
-> > ```
->
-> </Step> </Steps>
->
-> <Tip> Tips:
->
-> -   Be specific about what you're looking for
-> -   Use domain language from the project
-> -   Install a [code intelligence plugin](/en/discover-plugins#code-intelligence) for your language to give Claude precise "go to definition" and "find references" navigation</Tip>
->
-> ---
->
-> Fix bugs efficiently
-> --------------------
->
-> Suppose you've encountered an error message and need to find and fix its source.
->
-> <Steps> <Step title="Share the error with Claude">
->
-> ```
->
-> ```
->
-> > I'm seeing an error when I run npm test
-> >
-> > ```
-> > ```
->
-> </Step>
->
-> <Step title="Ask for fix recommendations">
->
-> ```
->
-> ```
->
-> > suggest a few ways to fix the @ts-ignore in user.ts
-> >
-> > ```
-> > ```
->
-> </Step>
->
-> <Step title="Apply the fix">
->
-> ```
->
-> ```
->
-> > update user.ts to add the null check you suggested
-> >
-> > ```
-> > ```
->
-> </Step> </Steps>
->
-> <Tip> Tips:
->
-> -   Tell Claude the command to reproduce the issue and get a stack trace
-> -   Mention any steps to reproduce the error
-> -   Let Claude know if the error is intermittent or consistent</Tip>
->
-> ---
->
-> Refactor code
-> -------------
->
-> Suppose you need to update old code to use modern patterns and practices.
->
-> <Steps> <Step title="Identify legacy code for refactoring">
->
-> ```
->
-> ```
->
-> > find deprecated API usage in our codebase
-> >
-> > ```
-> > ```
->
-> </Step>
->
-> <Step title="Get refactoring recommendations">
->
-> ```
->
-> ```
->
-> > suggest how to refactor utils.js to use modern JavaScript features
-> >
-> > ```
-> > ```
->
-> </Step>
->
-> <Step title="Apply the changes safely">
->
-> ```
->
-> ```
->
-> > refactor utils.js to use ES2024 features while maintaining the same behavior
-> >
-> > ```
-> > ```
->
-> </Step>
->
-> <Step title="Verify the refactoring">
->
-> ```
->
-> ```
->
-> > run tests for the refactored code
-> >
-> > ```
-> > ```
->
-> </Step> </Steps>
->
-> <Tip> Tips:
->
-> -   Ask Claude to explain the benefits of the modern approach
-> -   Request that changes maintain backward compatibility when needed
-> -   Do refactoring in small, testable increments</Tip>
->
-> ---
->
-> Use specialized subagents
-> -------------------------
->
-> Suppose you want to use specialized AI subagents to handle specific tasks more effectively.
->
-> <Steps> <Step title="View available subagents">
->
-> ```
->
-> ```
->
-> > /agents
-> >
-> > ```
-> >
-> > This shows all available subagents and lets you create new ones.
-> > ```
->
-> </Step>
->
-> <Step title="Use subagents automatically">
->
-> ```
->
-> Claude Code automatically delegates appropriate tasks to specialized subagents:
-
-```
-
-> review my recent code changes for security issues
->
-> ```
->
-> ```
->
-> run all tests and fix any failures
->
-> ```
-> ```
-
-</Step>
-
-<Step title="Explicitly request specific subagents">
-
-```
-
-```
-
 > use the code-reviewer subagent to check the auth module
 >
 > ```
+> >
+> > ```
+> >
+> > have the debugger subagent investigate why users can't log in
+> >
+> > ```
+> > ```
+>
+> </Step>
+>
+> <Step title="Create custom subagents for your workflow">
 >
 > ```
->
-> have the debugger subagent investigate why users can't log in
->
-> ```
-> ```
-
-</Step>
-
-<Step title="Create custom subagents for your workflow">
-
-```
 
 ```
 
@@ -388,461 +388,461 @@ bash claude --permission-mode plan
 > I need to refactor our authentication system to use OAuth2. Create a detailed migration plan.
 >
 > ```
->
-> Claude analyzes the current implementation and create a comprehensive plan. Refine with follow-ups:
->
-> ```
->
-> What about backward compatibility? How should we handle database migration?
->
-> ```
->
-> ### Configure Plan Mode as default
->
-> ```
->
-> json // .claude/settings.json { "permissions": {
->
-> ```
-> "defaultMode": "plan"
-> ```
->
-> \} }
->
-> ```
->
-> See [settings documentation](/en/settings#available-settings) for more configuration options.
->
-> ---
->
-> Work with tests
-> ---------------
->
-> Suppose you need to add tests for uncovered code.
->
-> <Steps> <Step title="Identify untested code">
->
-> ```
->
-> ```
->
-> > find functions in NotificationsService.swift that are not covered by tests
+> > >
+> > > Claude analyzes the current implementation and create a comprehensive plan. Refine with follow-ups:
+> > >
+> > > ```
+> > >
+> > > What about backward compatibility? How should we handle database migration?
+> > >
+> > > ```
+> > >
+> > > ### Configure Plan Mode as default
+> > >
+> > > ```
+> > >
+> > > json // .claude/settings.json { "permissions": {
+> > >
+> > > ```
+> > > "defaultMode": "plan"
+> > > ```
+> > >
+> > > \} }
+> > >
+> > > ```
+> > >
+> > > See [settings documentation](/en/settings#available-settings) for more configuration options.
+> > >
+> > > ---
+> > >
+> > > Work with tests
+> > > ---------------
+> > >
+> > > Suppose you need to add tests for uncovered code.
+> > >
+> > > <Steps> <Step title="Identify untested code">
+> > >
+> > > ```
+> > >
+> > > ```
+> > >
+> > > > find functions in NotificationsService.swift that are not covered by tests
+> > > >
+> > > > ```
+> > > > ```
+> > >
+> > > </Step>
+> > >
+> > > <Step title="Generate test scaffolding">
+> > >
+> > > ```
+> > >
+> > > ```
+> > >
+> > > > add tests for the notification service
+> > > >
+> > > > ```
+> > > > ```
+> > >
+> > > </Step>
+> > >
+> > > <Step title="Add meaningful test cases">
+> > >
+> > > ```
+> > >
+> > > ```
+> > >
+> > > > add test cases for edge conditions in the notification service
+> > > >
+> > > > ```
+> > > > ```
+> > >
+> > > </Step>
+> > >
+> > > <Step title="Run and verify tests">
+> > >
+> > > ```
+> > >
+> > > ```
+> > >
+> > > > run the new tests and fix any failures
+> > > >
+> > > > ```
+> > > > ```
+> > >
+> > > </Step> </Steps>
+> > >
+> > > Claude can generate tests that follow your project's existing patterns and conventions. When asking for tests, be specific about what behavior you want to verify. Claude examines your existing test files to match the style, frameworks, and assertion patterns already in use.
+> > >
+> > > For comprehensive coverage, ask Claude to identify edge cases you might have missed. Claude can analyze your code paths and suggest tests for error conditions, boundary values, and unexpected inputs that are easy to overlook.
+> > >
+> > > ---
+> > >
+> > > Create pull requests
+> > > --------------------
+> > >
+> > > Suppose you need to create a well-documented pull request for your changes.
+> > >
+> > > <Steps> <Step title="Summarize your changes">
+> > >
+> > > ```
+> > >
+> > > ```
+> > >
+> > > > summarize the changes I've made to the authentication module
+> > > >
+> > > > ```
+> > > > ```
+> > >
+> > > </Step>
+> > >
+> > > <Step title="Generate a pull request with Claude">
+> > >
+> > > ```
+> > >
+> > > ```
+> > >
+> > > > create a pr
+> > > >
+> > > > ```
+> > > > ```
+> > >
+> > > </Step>
+> > >
+> > > <Step title="Review and refine">
+> > >
+> > > ```
+> > >
+> > > ```
+> > >
+> > > > enhance the PR description with more context about the security improvements
+> > > >
+> > > > ```
+> > > > ```
+> > >
+> > > </Step>
+> > >
+> > > <Step title="Add testing details">
+> > >
+> > > ```
+> > >
+> > > ```
+> > >
+> > > > add information about how these changes were tested
+> > > >
+> > > > ```
+> > > > ```
+> > >
+> > > </Step> </Steps>
+> > >
+> > > <Tip> Tips:
+> > >
+> > > -   Ask Claude directly to make a PR for you
+> > > -   Review Claude's generated PR before submitting
+> > > -   Ask Claude to highlight potential risks or considerations</Tip>
+> > >
+> > > Handle documentation
+> > > --------------------
+> > >
+> > > Suppose you need to add or update documentation for your code.
+> > >
+> > > <Steps> <Step title="Identify undocumented code">
+> > >
+> > > ```
+> > >
+> > > ```
+> > >
+> > > > find functions without proper JSDoc comments in the auth module
+> > > >
+> > > > ```
+> > > > ```
+> > >
+> > > </Step>
+> > >
+> > > <Step title="Generate documentation">
+> > >
+> > > ```
+> > >
+> > > ```
+> > >
+> > > > add JSDoc comments to the undocumented functions in auth.js
+> > > >
+> > > > ```
+> > > > ```
+> > >
+> > > </Step>
+> > >
+> > > <Step title="Review and enhance">
+> > >
+> > > ```
+> > >
+> > > ```
+> > >
+> > > > improve the generated documentation with more context and examples
+> > > >
+> > > > ```
+> > > > ```
+> > >
+> > > </Step>
+> > >
+> > > <Step title="Verify documentation">
+> > >
+> > > ```
+> > >
+> > > ```
+> > >
+> > > > check if the documentation follows our project standards
+> > > >
+> > > > ```
+> > > > ```
+> > >
+> > > </Step> </Steps>
+> > >
+> > > <Tip> Tips:
+> > >
+> > > -   Specify the documentation style you want (JSDoc, docstrings, etc.)
+> > > -   Ask for examples in the documentation
+> > > -   Request documentation for public APIs, interfaces, and complex logic</Tip>
+> > >
+> > > ---
+> > >
+> > > Work with images
+> > > ----------------
+> > >
+> > > Suppose you need to work with images in your codebase, and you want Claude's help analyzing image content.
+> > >
+> > > <Steps> <Step title="Add an image to the conversation">
+> > >
+> > > ```
+> > >
+> > > You can use any of these methods:
+> >
+> > 1.  Drag and drop an image into the Claude Code window
+> > 2.  Copy an image and paste it into the CLI with ctrl+v (Do not use cmd+v)
+> > 3.  Provide an image path to Claude. E.g., "Analyze this image: /path/to/your/image.png"
+> >
+> >     ```
+> >
+> >     </Step>
+> >
+> >     <Step title="Ask Claude to analyze the image">
+> >
+> >     ```
+> >
+> >     ```
+> >
+> >     > What does this image show?
+> >     >
+> >     > ```
+> >     >
+> >     > ```
+> >     >
+> >     > Describe the UI elements in this screenshot
+> >     >
+> >     > ```
+> >     >
+> >     > ```
+> >     >
+> >     > Are there any problematic elements in this diagram?
+> >     >
+> >     > ```
+> >     > ```
+> >
+> >     </Step>
+> >
+> >     <Step title="Use images for context">
+> >
+> >     ```
+> >
+> >     ```
+> >
+> >     > Here's a screenshot of the error. What's causing it?
+> >     >
+> >     > ```
+> >     >
+> >     > ```
+> >     >
+> >     > This is our current database schema. How should we modify it for the new feature?
+> >     >
+> >     > ```
+> >     > ```
+> >
+> >     </Step>
+> >
+> >     <Step title="Get code suggestions from visual content">
+> >
+> >     ```
+> >
+> >     ```
+> >
+> >     > Generate CSS to match this design mockup
+> >     >
+> >     > ```
+> >     >
+> >     > ```
+> >     >
+> >     > What HTML structure would recreate this component?
+> >     >
+> >     > ```
+> >     > ```
+> >
+> >     </Step> </Steps>
+> >
+> >     <Tip> Tips:
+> >
+> >     -   Use images when text descriptions would be unclear or cumbersome
+> >     -   Include screenshots of errors, UI designs, or diagrams for better context
+> >     -   You can work with multiple images in a conversation
+> >     -   Image analysis works with diagrams, screenshots, mockups, and more
+> >     -   When Claude references images (for example, `[Image #1]`), `Cmd+Click` (Mac) or `Ctrl+Click` (Windows/Linux) the link to open the image in your default viewer</Tip>
+> >
+> >     ---
+> >
+> >     Reference files and directories
+> >     -------------------------------
+> >
+> >     Use @ to quickly include files or directories without waiting for Claude to read them.
+> >
+> >     <Steps> <Step title="Reference a single file">
+> >
+> >     ```
+> >
+> >     ```
+> >
+> >     > Explain the logic in @src/utils/auth.js
+> >     >
+> >     > ```
+> >     >
+> >     > This includes the full content of the file in the conversation.
+> >     > ```
+> >
+> >     </Step>
+> >
+> >     <Step title="Reference a directory">
+> >
+> >     ```
+> >
+> >     ```
+> >
+> >     > What's the structure of @src/components?
+> >     >
+> >     > ```
+> >     >
+> >     > This provides a directory listing with file information.
+> >     > ```
+> >
+> >     </Step>
+> >
+> >     <Step title="Reference MCP resources">
+> >
+> >     ```
+> >
+> >     ```
+> >
+> >     > Show me the data from @github:repos/owner/repo/issues
+> >     >
+> >     > ```
+> >     >
+> >     > This fetches data from connected MCP servers using the format @server:resource. See [MCP resources](/en/mcp#use-mcp-resources) for details.
+> >     > ```
+> >
+> >     </Step> </Steps>
+> >
+> >     <Tip> Tips:
+> >
+> >     -   File paths can be relative or absolute
+> >     -   @ file references add `CLAUDE.md` in the file's directory and parent directories to context
+> >     -   Directory references show file listings, not contents
+> >     -   You can reference multiple files in a single message (for example, "@file1.js and @file2.js")</Tip>
+> >
+> >     ---
+> >
+> >     Use extended thinking (thinking mode)
+> >     -------------------------------------
+> >
+> >     [Extended thinking](https://docs.claude.com/en/docs/build-with-claude/extended-thinking) is enabled by default, reserving a portion of the output token budget (up to 31,999 tokens) for Claude to reason through complex problems step-by-step. This reasoning is visible in verbose mode, which you can toggle on with `Ctrl+O`.
+> >
+> >     Extended thinking is particularly valuable for complex architectural decisions, challenging bugs, multi-step implementation planning, and evaluating tradeoffs between different approaches. It provides more space for exploring multiple solutions, analyzing edge cases, and self-correcting mistakes.
+> >
+> >     <Note> Phrases like "think", "think hard", "ultrathink", and "think more" are interpreted as regular prompt instructions and don't allocate thinking tokens. </Note>
+> >
+> >     ### Configure thinking mode
+> >
+> >     Thinking is enabled by default, but you can adjust or disable it.
+> >
+> >     | Scope                  | How to configure                                                                     | Details                                                                                                                                  |
+> >     |------------------------|--------------------------------------------------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------|
+> >     | **Toggle shortcut**    | Press `Option+T` (macOS) or `Alt+T` (Windows/Linux)                                  | Toggle thinking on/off for the current session. May require [terminal configuration](/en/terminal-config) to enable Option key shortcuts |
+> >     | **Global default**     | Use `/config` to toggle thinking mode                                                | Sets your default across all projects.<br />Saved as `alwaysThinkingEnabled` in `~/.claude/settings.json`                                |
+> >     | **Limit token budget** | Set [`MAX_THINKING_TOKENS`](/en/settings#environment-variables) environment variable | Limit the thinking budget to a specific number of tokens. Example: `export MAX_THINKING_TOKENS=10000`                                    |
+> >
+> >     To view Claude's thinking process, press `Ctrl+O` to toggle verbose mode and see the internal reasoning displayed as gray italic text.
+> >
+> >     ### How extended thinking token budgets work
+> >
+> >     Extended thinking uses a **token budget** that controls how much internal reasoning Claude can perform before responding.
+> >
+> >     A larger thinking token budget provides:
+> >
+> >     -   More space to explore multiple solution approaches step-by-step
+> >     -   Room to analyze edge cases and evaluate tradeoffs thoroughly
+> >     -   Ability to revise reasoning and self-correct mistakes
+> >
+> >     Token budgets for thinking mode:
+> >
+> >     -   When thinking is **enabled**, Claude can use up to **31,999 tokens** from your output budget for internal reasoning
+> >     -   When thinking is **disabled** (via toggle or `/config`), Claude uses **0 tokens** for thinking
+> >
+> >     **Limit the thinking budget:**
+> >
+> >     -   Use the [`MAX_THINKING_TOKENS` environment variable](/en/settings#environment-variables) to cap the thinking budget
+> >     -   When set, this value limits the maximum tokens Claude can use for thinking
+> >     -   See the [extended thinking documentation](https://docs.claude.com/en/docs/build-with-claude/extended-thinking) for valid token ranges
+> >
+> >     <Warning> You're charged for all thinking tokens used, even though Claude 4 models show summarized thinking </Warning>
+> >
+> >     ---
+> >
+> >     Resume previous conversations
+> >     -----------------------------
+> >
+> >     When starting Claude Code, you can resume a previous session:
+> >
+> >     -   `claude --continue` continues the most recent conversation in the current directory
+> >     -   `claude --resume` opens a conversation picker or resumes by name
+> >
+> >     From inside an active session, use `/resume` to switch to a different conversation.
+> >
+> >     Sessions are stored per project directory. The `/resume` picker shows sessions from the same git repository, including worktrees.
+> >
+> >     ### Name your sessions
+> >
+> >     Give sessions descriptive names to find them later. This is a best practice when working on multiple tasks or features.
+> >
+> >     <Steps> <Step title="Name the current session">
+> >
+> >     ```
+> >
+> > Use `/rename` during a session to give it a memorable name:
 > >
 > > ```
-> > ```
->
-> </Step>
->
-> <Step title="Generate test scaffolding">
->
-> ```
->
-> ```
->
-> > add tests for the notification service
+> >
+> > /rename auth-refactor
 > >
 > > ```
-> > ```
->
-> </Step>
->
-> <Step title="Add meaningful test cases">
->
-> ```
->
-> ```
->
-> > add test cases for edge conditions in the notification service
+> > >
+> > > You can also rename any session from the picker: run `/resume`, navigate to a session, and press `R`.
+> > > ```
+> >
+> > </Step>
+> >
+> > <Step title="Resume by name later">
 > >
 > > ```
-> > ```
 >
-> </Step>
->
-> <Step title="Run and verify tests">
+> From the command line:
 >
 > ```
->
-> ```
->
-> > run the new tests and fix any failures
-> >
-> > ```
-> > ```
->
-> </Step> </Steps>
->
-> Claude can generate tests that follow your project's existing patterns and conventions. When asking for tests, be specific about what behavior you want to verify. Claude examines your existing test files to match the style, frameworks, and assertion patterns already in use.
->
-> For comprehensive coverage, ask Claude to identify edge cases you might have missed. Claude can analyze your code paths and suggest tests for error conditions, boundary values, and unexpected inputs that are easy to overlook.
->
-> ---
->
-> Create pull requests
-> --------------------
->
-> Suppose you need to create a well-documented pull request for your changes.
->
-> <Steps> <Step title="Summarize your changes">
->
-> ```
->
-> ```
->
-> > summarize the changes I've made to the authentication module
-> >
-> > ```
-> > ```
->
-> </Step>
->
-> <Step title="Generate a pull request with Claude">
->
-> ```
->
-> ```
->
-> > create a pr
-> >
-> > ```
-> > ```
->
-> </Step>
->
-> <Step title="Review and refine">
->
-> ```
->
-> ```
->
-> > enhance the PR description with more context about the security improvements
-> >
-> > ```
-> > ```
->
-> </Step>
->
-> <Step title="Add testing details">
->
-> ```
->
-> ```
->
-> > add information about how these changes were tested
-> >
-> > ```
-> > ```
->
-> </Step> </Steps>
->
-> <Tip> Tips:
->
-> -   Ask Claude directly to make a PR for you
-> -   Review Claude's generated PR before submitting
-> -   Ask Claude to highlight potential risks or considerations</Tip>
->
-> Handle documentation
-> --------------------
->
-> Suppose you need to add or update documentation for your code.
->
-> <Steps> <Step title="Identify undocumented code">
->
-> ```
->
-> ```
->
-> > find functions without proper JSDoc comments in the auth module
-> >
-> > ```
-> > ```
->
-> </Step>
->
-> <Step title="Generate documentation">
->
-> ```
->
-> ```
->
-> > add JSDoc comments to the undocumented functions in auth.js
-> >
-> > ```
-> > ```
->
-> </Step>
->
-> <Step title="Review and enhance">
->
-> ```
->
-> ```
->
-> > improve the generated documentation with more context and examples
-> >
-> > ```
-> > ```
->
-> </Step>
->
-> <Step title="Verify documentation">
->
-> ```
->
-> ```
->
-> > check if the documentation follows our project standards
-> >
-> > ```
-> > ```
->
-> </Step> </Steps>
->
-> <Tip> Tips:
->
-> -   Specify the documentation style you want (JSDoc, docstrings, etc.)
-> -   Ask for examples in the documentation
-> -   Request documentation for public APIs, interfaces, and complex logic</Tip>
->
-> ---
->
-> Work with images
-> ----------------
->
-> Suppose you need to work with images in your codebase, and you want Claude's help analyzing image content.
->
-> <Steps> <Step title="Add an image to the conversation">
->
-> ```
->
-> You can use any of these methods:
-
-1.	Drag and drop an image into the Claude Code window
-2.	Copy an image and paste it into the CLI with ctrl+v (Do not use cmd+v)
-3.	Provide an image path to Claude. E.g., "Analyze this image: /path/to/your/image.png"
-
-	```
-
-	</Step>
-
-	<Step title="Ask Claude to analyze the image">
-
-	```
-
-	```
-
-	> What does this image show?
-	>
-	> ```
-	>
-	> ```
-	>
-	> Describe the UI elements in this screenshot
-	>
-	> ```
-	>
-	> ```
-	>
-	> Are there any problematic elements in this diagram?
-	>
-	> ```
-	> ```
-
-	</Step>
-
-	<Step title="Use images for context">
-
-	```
-
-	```
-
-	> Here's a screenshot of the error. What's causing it?
-	>
-	> ```
-	>
-	> ```
-	>
-	> This is our current database schema. How should we modify it for the new feature?
-	>
-	> ```
-	> ```
-
-	</Step>
-
-	<Step title="Get code suggestions from visual content">
-
-	```
-
-	```
-
-	> Generate CSS to match this design mockup
-	>
-	> ```
-	>
-	> ```
-	>
-	> What HTML structure would recreate this component?
-	>
-	> ```
-	> ```
-
-	</Step> </Steps>
-
-	<Tip> Tips:
-
-	-   Use images when text descriptions would be unclear or cumbersome
-	-   Include screenshots of errors, UI designs, or diagrams for better context
-	-   You can work with multiple images in a conversation
-	-   Image analysis works with diagrams, screenshots, mockups, and more
-	-   When Claude references images (for example, `[Image #1]`), `Cmd+Click` (Mac) or `Ctrl+Click` (Windows/Linux) the link to open the image in your default viewer</Tip>
-
-	---
-
-	Reference files and directories
-	-------------------------------
-
-	Use @ to quickly include files or directories without waiting for Claude to read them.
-
-	<Steps> <Step title="Reference a single file">
-
-	```
-
-	```
-
-	> Explain the logic in @src/utils/auth.js
-	>
-	> ```
-	>
-	> This includes the full content of the file in the conversation.
-	> ```
-
-	</Step>
-
-	<Step title="Reference a directory">
-
-	```
-
-	```
-
-	> What's the structure of @src/components?
-	>
-	> ```
-	>
-	> This provides a directory listing with file information.
-	> ```
-
-	</Step>
-
-	<Step title="Reference MCP resources">
-
-	```
-
-	```
-
-	> Show me the data from @github:repos/owner/repo/issues
-	>
-	> ```
-	>
-	> This fetches data from connected MCP servers using the format @server:resource. See [MCP resources](/en/mcp#use-mcp-resources) for details.
-	> ```
-
-	</Step> </Steps>
-
-	<Tip> Tips:
-
-	-   File paths can be relative or absolute
-	-   @ file references add `CLAUDE.md` in the file's directory and parent directories to context
-	-   Directory references show file listings, not contents
-	-   You can reference multiple files in a single message (for example, "@file1.js and @file2.js")</Tip>
-
-	---
-
-	Use extended thinking (thinking mode)
-	-------------------------------------
-
-	[Extended thinking](https://docs.claude.com/en/docs/build-with-claude/extended-thinking) is enabled by default, reserving a portion of the output token budget (up to 31,999 tokens) for Claude to reason through complex problems step-by-step. This reasoning is visible in verbose mode, which you can toggle on with `Ctrl+O`.
-
-	Extended thinking is particularly valuable for complex architectural decisions, challenging bugs, multi-step implementation planning, and evaluating tradeoffs between different approaches. It provides more space for exploring multiple solutions, analyzing edge cases, and self-correcting mistakes.
-
-	<Note> Phrases like "think", "think hard", "ultrathink", and "think more" are interpreted as regular prompt instructions and don't allocate thinking tokens. </Note>
-
-	### Configure thinking mode
-
-	Thinking is enabled by default, but you can adjust or disable it.
-
-	| Scope                  | How to configure                                                                     | Details                                                                                                                                  |
-	|------------------------|--------------------------------------------------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------|
-	| **Toggle shortcut**    | Press `Option+T` (macOS) or `Alt+T` (Windows/Linux)                                  | Toggle thinking on/off for the current session. May require [terminal configuration](/en/terminal-config) to enable Option key shortcuts |
-	| **Global default**     | Use `/config` to toggle thinking mode                                                | Sets your default across all projects.<br />Saved as `alwaysThinkingEnabled` in `~/.claude/settings.json`                                |
-	| **Limit token budget** | Set [`MAX_THINKING_TOKENS`](/en/settings#environment-variables) environment variable | Limit the thinking budget to a specific number of tokens. Example: `export MAX_THINKING_TOKENS=10000`                                    |
-
-	To view Claude's thinking process, press `Ctrl+O` to toggle verbose mode and see the internal reasoning displayed as gray italic text.
-
-	### How extended thinking token budgets work
-
-	Extended thinking uses a **token budget** that controls how much internal reasoning Claude can perform before responding.
-
-	A larger thinking token budget provides:
-
-	-   More space to explore multiple solution approaches step-by-step
-	-   Room to analyze edge cases and evaluate tradeoffs thoroughly
-	-   Ability to revise reasoning and self-correct mistakes
-
-	Token budgets for thinking mode:
-
-	-   When thinking is **enabled**, Claude can use up to **31,999 tokens** from your output budget for internal reasoning
-	-   When thinking is **disabled** (via toggle or `/config`), Claude uses **0 tokens** for thinking
-
-	**Limit the thinking budget:**
-
-	-   Use the [`MAX_THINKING_TOKENS` environment variable](/en/settings#environment-variables) to cap the thinking budget
-	-   When set, this value limits the maximum tokens Claude can use for thinking
-	-   See the [extended thinking documentation](https://docs.claude.com/en/docs/build-with-claude/extended-thinking) for valid token ranges
-
-	<Warning> You're charged for all thinking tokens used, even though Claude 4 models show summarized thinking </Warning>
-
-	---
-
-	Resume previous conversations
-	-----------------------------
-
-	When starting Claude Code, you can resume a previous session:
-
-	-   `claude --continue` continues the most recent conversation in the current directory
-	-   `claude --resume` opens a conversation picker or resumes by name
-
-	From inside an active session, use `/resume` to switch to a different conversation.
-
-	Sessions are stored per project directory. The `/resume` picker shows sessions from the same git repository, including worktrees.
-
-	### Name your sessions
-
-	Give sessions descriptive names to find them later. This is a best practice when working on multiple tasks or features.
-
-	<Steps> <Step title="Name the current session">
-
-	```
-
-Use `/rename` during a session to give it a memorable name:
-
-```
-
-> /rename auth-refactor
->
-> ```
->
-> You can also rename any session from the picker: run `/resume`, navigate to a session, and press `R`.
-> ```
-
-</Step>
-
-<Step title="Resume by name later">
-
-```
-
-From the command line:
-
-```
 
 bash theme={null} claude --resume auth-refactor
 
@@ -855,66 +855,66 @@ Or from inside an active session:
 > /resume auth-refactor
 >
 > ```
+> > ```
+>
+> </Step> </Steps>
+>
+> ### Use the session picker
+>
+> The `/resume` command (or `claude --resume` without arguments) opens an interactive session picker with these features:
+>
+> **Keyboard shortcuts in the picker:**
+>
+> | Shortcut  | Action                                            |
+> |:----------|:--------------------------------------------------|
+> | `↑` / `↓` | Navigate between sessions                         |
+> | `→` / `←` | Expand or collapse grouped sessions               |
+> | `Enter`   | Select and resume the highlighted session         |
+> | `P`       | Preview the session content                       |
+> | `R`       | Rename the highlighted session                    |
+> | `/`       | Search to filter sessions                         |
+> | `A`       | Toggle between current directory and all projects |
+> | `B`       | Filter to sessions from your current git branch   |
+> | `Esc`     | Exit the picker or search mode                    |
+>
+> **Session organization:**
+>
+> The picker displays sessions with helpful metadata:
+>
+> -   Session name or initial prompt
+> -   Time elapsed since last activity
+> -   Message count
+> -   Git branch (if applicable)
+>
+> Forked sessions (created with `/rewind` or `--fork-session`) are grouped together under their root session, making it easier to find related conversations.
+>
+> <Tip> Tips:
+>
+> -   **Name sessions early**: Use `/rename` when starting work on a distinct task—it's much easier to find "payment-integration" than "explain this function" later
+> -   Use `--continue` for quick access to your most recent conversation in the current directory
+> -   Use `--resume session-name` when you know which session you need
+> -   Use `--resume` (without a name) when you need to browse and select
+> -   For scripts, use `claude --continue --print "prompt"` to resume in non-interactive mode
+> -   Press `P` in the picker to preview a session before resuming it
+> -   The resumed conversation starts with the same model and configuration as the original
+>
+> How it works:
+>
+> 1.  **Conversation Storage**: All conversations are automatically saved locally with their full message history
+> 2.  **Message Deserialization**: When resuming, the entire message history is restored to maintain context
+> 3.  **Tool State**: Tool usage and results from the previous conversation are preserved
+> 4.  **Context Restoration**: The conversation resumes with all previous context intact</Tip>
+>
+> ---
+>
+> Run parallel Claude Code sessions with Git worktrees
+> ----------------------------------------------------
+>
+> Suppose you need to work on multiple tasks simultaneously with complete code isolation between Claude Code instances.
+>
+> <Steps> <Step title="Understand Git worktrees">
+>
 > ```
-
-</Step> </Steps>
-
-### Use the session picker
-
-The `/resume` command (or `claude --resume` without arguments) opens an interactive session picker with these features:
-
-**Keyboard shortcuts in the picker:**
-
-| Shortcut  | Action                                            |
-|:----------|:--------------------------------------------------|
-| `↑` / `↓` | Navigate between sessions                         |
-| `→` / `←` | Expand or collapse grouped sessions               |
-| `Enter`   | Select and resume the highlighted session         |
-| `P`       | Preview the session content                       |
-| `R`       | Rename the highlighted session                    |
-| `/`       | Search to filter sessions                         |
-| `A`       | Toggle between current directory and all projects |
-| `B`       | Filter to sessions from your current git branch   |
-| `Esc`     | Exit the picker or search mode                    |
-
-**Session organization:**
-
-The picker displays sessions with helpful metadata:
-
--   Session name or initial prompt
--   Time elapsed since last activity
--   Message count
--   Git branch (if applicable)
-
-Forked sessions (created with `/rewind` or `--fork-session`) are grouped together under their root session, making it easier to find related conversations.
-
-<Tip> Tips:
-
--   **Name sessions early**: Use `/rename` when starting work on a distinct task—it's much easier to find "payment-integration" than "explain this function" later
--   Use `--continue` for quick access to your most recent conversation in the current directory
--   Use `--resume session-name` when you know which session you need
--   Use `--resume` (without a name) when you need to browse and select
--   For scripts, use `claude --continue --print "prompt"` to resume in non-interactive mode
--   Press `P` in the picker to preview a session before resuming it
--   The resumed conversation starts with the same model and configuration as the original
-
-How it works:
-
-1.  **Conversation Storage**: All conversations are automatically saved locally with their full message history
-2.  **Message Deserialization**: When resuming, the entire message history is restored to maintain context
-3.  **Tool State**: Tool usage and results from the previous conversation are preserved
-4.  **Context Restoration**: The conversation resumes with all previous context intact</Tip>
-
----
-
-Run parallel Claude Code sessions with Git worktrees
-----------------------------------------------------
-
-Suppose you need to work on multiple tasks simultaneously with complete code isolation between Claude Code instances.
-
-<Steps> <Step title="Understand Git worktrees">
-
-```
 
 Git worktrees allow you to check out multiple branches from the same repository into separate directories. Each worktree has its own working directory with isolated files, while sharing the same Git history. Learn more in the [official Git worktree documentation](https://git-scm.com/docs/git-worktree).
 
