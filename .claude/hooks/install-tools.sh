@@ -2,24 +2,10 @@
 
 # SessionStart hook to install required Go tools if not present
 
-# Ensure Go bin is in PATH
-# shellcheck source=../../scripts/ensure-go-bin-path.sh
-source "$CLAUDE_PROJECT_DIR/scripts/ensure-go-bin-path.sh"
-
-# Install Go tools if not already installed
-install_if_missing() {
-  local tool_name="$1"
-  local install_path="$2"
-
-  if ! command -v "$tool_name" >/dev/null 2>&1; then
-    echo "Installing $tool_name..."
-    go install "$install_path" 2>&1
-  fi
-}
-
-install_if_missing "golangci-lint" "github.com/golangci/golangci-lint/cmd/golangci-lint@latest"
-install_if_missing "yamlfmt" "github.com/google/yamlfmt/cmd/yamlfmt@latest"
-install_if_missing "markdownfmt" "github.com/shurcooL/markdownfmt@latest"
-install_if_missing "bd" "github.com/steveyegge/beads/cmd/bd@latest"
+# Install Go tools using shared script (quiet mode for hooks)
+"$CLAUDE_PROJECT_DIR/scripts/install-go-tool.sh" "golangci-lint" "github.com/golangci/golangci-lint/cmd/golangci-lint@latest" --quiet
+"$CLAUDE_PROJECT_DIR/scripts/install-go-tool.sh" "yamlfmt" "github.com/google/yamlfmt/cmd/yamlfmt@latest" --quiet
+"$CLAUDE_PROJECT_DIR/scripts/install-go-tool.sh" "markdownfmt" "github.com/shurcooL/markdownfmt@latest" --quiet
+"$CLAUDE_PROJECT_DIR/scripts/install-go-tool.sh" "bd" "github.com/steveyegge/beads/cmd/bd@latest" --quiet
 
 exit 0
