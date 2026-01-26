@@ -78,8 +78,10 @@ The pre-commit hook is automatically installed by `bin/setup` or when starting a
 The `scripts/lib/` directory contains reusable shell script utilities:
 
 -	`ensure-go-bin-path.sh` - Centralized Go bin PATH management
+-	`go-tools.sh` - Centralized list of Go tools for installation
 -	`install-go-tool.sh` - Reusable Go tool installer
 -	`install-shellcheck.sh` - Cross-platform shellcheck installer
+-	`log.sh` - Shared logging utilities with quiet mode support
 
 ### Go Tools PATH Setup
 

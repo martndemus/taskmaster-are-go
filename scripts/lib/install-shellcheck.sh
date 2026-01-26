@@ -9,21 +9,19 @@
 
 set -e
 
-quiet=""
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+
 no_sudo=""
 
 for arg in "$@"; do
   case "$arg" in
-    --quiet) quiet="true" ;;
+    --quiet) LOG_QUIET="true" ;;
     --no-sudo) no_sudo="true" ;;
   esac
 done
 
-log() {
-  if [ "$quiet" != "true" ]; then
-    echo "$@"
-  fi
-}
+# shellcheck source=log.sh
+source "$SCRIPT_DIR/log.sh"
 
 if command -v shellcheck &> /dev/null; then
   log "✓ shellcheck is already installed"
@@ -55,10 +53,10 @@ if command -v brew &> /dev/null; then
   fi
 fi
 
-echo "Error: Could not install shellcheck automatically." >&2
-echo "" >&2
-echo "Please install shellcheck manually:" >&2
-echo "  macOS: brew install shellcheck" >&2
-echo "  Ubuntu/Debian: sudo apt-get install shellcheck" >&2
-echo "" >&2
+log_error "Error: Could not install shellcheck automatically."
+log_error ""
+log_error "Please install shellcheck manually:"
+log_error "  macOS: brew install shellcheck"
+log_error "  Ubuntu/Debian: sudo apt-get install shellcheck"
+log_error ""
 exit 1
