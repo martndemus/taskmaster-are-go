@@ -55,6 +55,7 @@ install_go_tool() {
 install_go_tool "golangci-lint" "github.com/golangci/golangci-lint/cmd/golangci-lint@latest"
 install_go_tool "yamlfmt" "github.com/google/yamlfmt/cmd/yamlfmt@latest"
 install_go_tool "markdownfmt" "github.com/shurcooL/markdownfmt@latest"
+install_go_tool "bd" "github.com/steveyegge/beads/cmd/bd@latest"
 
 # Install shellcheck
 install_shellcheck() {
@@ -96,30 +97,6 @@ install_shellcheck() {
 }
 
 install_shellcheck
-
-# Install beads (issue tracking)
-install_beads() {
-    if command -v bd &> /dev/null; then
-        echo "✓ beads (bd) is already installed"
-        return 0
-    fi
-
-    echo "Installing beads..."
-
-    if curl -fsSL https://raw.githubusercontent.com/steveyegge/beads/main/scripts/install.sh | bash; then
-        echo "✓ beads installed successfully"
-        return 0
-    fi
-
-    echo "Error: Could not install beads automatically." >&2
-    echo "" >&2
-    echo "Please install beads manually from:" >&2
-    echo "  https://github.com/steveyegge/beads" >&2
-    echo "" >&2
-    exit 1
-}
-
-install_beads
 
 # Initialize beads if not already initialized
 if [ ! -d "$PROJECT_DIR/.beads" ]; then
