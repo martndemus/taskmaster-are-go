@@ -53,4 +53,9 @@ go test -v ./...
 Development
 -----------
 
-This project uses Test-Driven Development. See [CLAUDE.md](CLAUDE.md) for the TDD workflow.
+This project uses Test-Driven Development. See [CLAUDE.md](.claude/CLAUDE.md) for the TDD workflow.
+
+Documentation
+-------------
+
+Architecture decisions are recorded in [docs/ADL](docs/ADL) using Architecture Decision Records (ADRs). See [ADR-0000](docs/ADL/0000-architecture-decision-log.md) for details on the ADL format and conventions.
