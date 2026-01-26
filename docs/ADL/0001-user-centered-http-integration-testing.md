@@ -80,6 +80,26 @@ expectSelector(t, doc, "input#title", withAttr("name", "title"), hasAttr("requir
 
 This keeps assertions readable while allowing multiple checks on a single element.
 
+### Complete Example
+
+```go
+func TestCanVisitNewTaskPage(t *testing.T) {
+	server := httptest.NewServer(NewRouter())
+	defer server.Close()
+
+	resp := httpGet(t, server, "/tasks/new")
+	expectStatus(t, resp, http.StatusOK)
+	expectHeader(t, resp, "Content-Type", "text/html")
+
+	doc := parseHTML(t, resp)
+	expectSelector(t, doc, "h1", withText("Create New Task"))
+	expectSelector(t, doc, `form[action="/tasks"]`, withAttr("method", "POST"))
+	expectSelector(t, doc, `input[name="title"]`, hasAttr("required"))
+	expectSelector(t, doc, `textarea[name="description"]`)
+	expectSelector(t, doc, `button[type="submit"]`, withText("Create Task"))
+}
+```
+
 Consequences
 ------------
 
