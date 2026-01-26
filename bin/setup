@@ -41,12 +41,9 @@ source "$PROJECT_DIR/scripts/ensure-go-bin-path.sh"
 # Install shellcheck using shared script
 "$PROJECT_DIR/scripts/install-shellcheck.sh"
 
-# Install pre-commit hook
+# Install git hooks
 echo ""
-echo "Installing pre-commit hook..."
-cp "$PROJECT_DIR/scripts/pre-commit" "$PROJECT_DIR/.git/hooks/pre-commit"
-chmod +x "$PROJECT_DIR/.git/hooks/pre-commit"
-echo "✓ Pre-commit hook installed"
+"$PROJECT_DIR/scripts/setup-git-hooks.sh"
 
 echo ""
 echo "Setup complete! All development tools are installed."

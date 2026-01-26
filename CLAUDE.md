@@ -95,8 +95,7 @@ A SessionStart hook (`.claude/hooks/install-shellcheck.sh`) automatically instal
 To install manually:
 
 ```bash
-cp scripts/pre-commit .git/hooks/pre-commit
-chmod +x .git/hooks/pre-commit
+ln -sf ../../scripts/pre-commit .git/hooks/pre-commit
 ```
 
 ### Running manually
