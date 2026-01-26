@@ -1,11 +1,11 @@
 #!/bin/bash
 
 # Reusable script to install a Go tool if not already installed
-# Usage: scripts/install-go-tool.sh <tool_name> <install_path> [--quiet]
+# Usage: scripts/lib/install-go-tool.sh <tool_name> <install_path> [--quiet]
 #
 # Examples:
-#   scripts/install-go-tool.sh golangci-lint github.com/golangci/golangci-lint/cmd/golangci-lint@latest
-#   scripts/install-go-tool.sh yamlfmt github.com/google/yamlfmt/cmd/yamlfmt@latest --quiet
+#   scripts/lib/install-go-tool.sh golangci-lint github.com/golangci/golangci-lint/cmd/golangci-lint@latest
+#   scripts/lib/install-go-tool.sh yamlfmt github.com/google/yamlfmt/cmd/yamlfmt@latest --quiet
 
 set -e
 
