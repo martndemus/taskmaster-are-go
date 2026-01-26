@@ -80,12 +80,14 @@ The pre-commit hook is automatically installed by `bin/setup` or when starting a
 The `.go-tools` file in the project root lists Go tools to install (one per line):
 
 ```
-github.com/golangci/golangci-lint/cmd/golangci-lint@latest
+github.com/golangci/golangci-lint/v2/cmd/golangci-lint@v2.8.0
 github.com/google/yamlfmt/cmd/yamlfmt@latest
 github.com/shurcooL/markdownfmt@latest
 ```
 
 Run `scripts/install-go-tools.sh` to install all tools, or `scripts/install-go-tools.sh --quiet` for silent mode.
+
+Tools are also lazily installed by the `scripts/check-*.sh` scripts when they are not available.
 
 ### Shared Library Scripts
 
@@ -110,10 +112,6 @@ This script is used by:
 -	`.claude/hooks/setup-env.sh` - Adds Go bin to Claude Code environment
 -	`scripts/lib/install-go-tool.sh` - Ensures PATH is set before installing tools
 -	`scripts/git-hooks/pre-commit` - Ensures Go tools are available during commit
-
-### Shellcheck Auto-Installation
-
-A SessionStart hook (`.claude/hooks/install-shellcheck.sh`) automatically installs shellcheck via apt-get on session startup. This uses the shared `scripts/lib/install-shellcheck.sh` script with `--no-sudo` for container/codespace environments where the user has direct package management access.
 
 To install manually:
 
