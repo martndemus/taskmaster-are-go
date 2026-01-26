@@ -2,16 +2,16 @@
 
 set -e
 
-# Get the project root directory (works from both scripts/ and .git/hooks/)
+# Get the project root directory (works from both scripts/git-hooks/ and .git/hooks/)
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 if [[ "$SCRIPT_DIR" == *".git/hooks"* ]]; then
     PROJECT_DIR="$(cd "$SCRIPT_DIR/../.." && pwd)"
 else
-    PROJECT_DIR="$(cd "$SCRIPT_DIR/.." && pwd)"
+    PROJECT_DIR="$(cd "$SCRIPT_DIR/../.." && pwd)"
 fi
 
 # Ensure Go bin is in PATH
-# shellcheck source=lib/ensure-go-bin-path.sh
+# shellcheck source=../lib/ensure-go-bin-path.sh
 source "$PROJECT_DIR/scripts/lib/ensure-go-bin-path.sh"
 
 # Stash unstaged and untracked files to test only what's being committed

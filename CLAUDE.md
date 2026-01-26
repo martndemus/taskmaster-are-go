@@ -94,7 +94,7 @@ This script is used by:
 -	`bin/setup` - Main setup script for development environment
 -	`.claude/hooks/setup-env.sh` - Adds Go bin to Claude Code environment
 -	`scripts/lib/install-go-tool.sh` - Ensures PATH is set before installing tools
--	`scripts/pre-commit` - Ensures Go tools are available during commit
+-	`scripts/git-hooks/pre-commit` - Ensures Go tools are available during commit
 
 ### Shellcheck Auto-Installation
 
@@ -103,13 +103,13 @@ A SessionStart hook (`.claude/hooks/install-shellcheck.sh`) automatically instal
 To install manually:
 
 ```bash
-ln -sf ../../scripts/pre-commit .git/hooks/pre-commit
+ln -sf ../../scripts/git-hooks/pre-commit .git/hooks/pre-commit
 ```
 
 ### Running manually
 
 ```bash
-./scripts/pre-commit
+./scripts/git-hooks/pre-commit
 ```
 
 Landing the Plane (Session Completion)
