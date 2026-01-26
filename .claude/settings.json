@@ -30,7 +30,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "ln -sf ../../scripts/pre-commit .git/hooks/pre-commit && echo 'Pre-commit hook installed successfully'"
+            "command": "\"$CLAUDE_PROJECT_DIR\"/scripts/setup-git-hooks.sh"
           }
         ]
       }
