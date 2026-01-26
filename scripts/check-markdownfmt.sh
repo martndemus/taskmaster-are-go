@@ -14,5 +14,5 @@ if ! command -v markdownfmt &> /dev/null; then
 fi
 
 echo "Formatting Markdown files..."
-find . -name "*.md" -not -path "./.git/*" -exec markdownfmt -w {} \;
+find . -name "*.md" -not -path "./.git/*" -not -path "./.claude/docs/*" -exec markdownfmt -w {} \;
 echo "markdownfmt: OK"
