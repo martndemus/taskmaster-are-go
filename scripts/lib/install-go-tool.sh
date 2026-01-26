@@ -17,18 +17,20 @@ source "$SCRIPT_DIR/ensure-go-bin-path.sh"
 
 tool_name="${1:-}"
 install_path="${2:-}"
-quiet="${3:-}"
+quiet_flag="${3:-}"
 
 if [ -z "$tool_name" ] || [ -z "$install_path" ]; then
   echo "Usage: $0 <tool_name> <install_path> [--quiet]" >&2
   exit 1
 fi
 
-log() {
-  if [ "$quiet" != "--quiet" ]; then
-    echo "$@"
-  fi
-}
+# Set LOG_QUIET before sourcing log.sh
+if [ "$quiet_flag" = "--quiet" ]; then
+  LOG_QUIET=true
+fi
+
+# shellcheck source=log.sh
+source "$SCRIPT_DIR/log.sh"
 
 if command -v "$tool_name" &> /dev/null; then
   log "✓ $tool_name is already installed"
@@ -41,6 +43,6 @@ go install "$install_path"
 if command -v "$tool_name" &> /dev/null; then
   log "✓ $tool_name installed successfully"
 else
-  echo "Error: Failed to install $tool_name" >&2
+  log_error "Error: Failed to install $tool_name"
   exit 1
 fi

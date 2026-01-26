@@ -33,10 +33,8 @@ echo "✓ Go is installed ($(go version | cut -d' ' -f3))"
 # shellcheck source=../scripts/lib/ensure-go-bin-path.sh
 source "$PROJECT_DIR/scripts/lib/ensure-go-bin-path.sh"
 
-# Install Go tools using shared script
-"$PROJECT_DIR/scripts/lib/install-go-tool.sh" "golangci-lint" "github.com/golangci/golangci-lint/cmd/golangci-lint@latest"
-"$PROJECT_DIR/scripts/lib/install-go-tool.sh" "yamlfmt" "github.com/google/yamlfmt/cmd/yamlfmt@latest"
-"$PROJECT_DIR/scripts/lib/install-go-tool.sh" "markdownfmt" "github.com/shurcooL/markdownfmt@latest"
+# Install Go tools from .go-tools file
+"$PROJECT_DIR/scripts/install-go-tools.sh"
 
 # Install shellcheck using shared script
 "$PROJECT_DIR/scripts/lib/install-shellcheck.sh"
