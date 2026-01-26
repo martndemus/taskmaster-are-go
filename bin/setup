@@ -33,15 +33,8 @@ echo "✓ Go is installed ($(go version | cut -d' ' -f3))"
 # shellcheck source=../scripts/lib/ensure-go-bin-path.sh
 source "$PROJECT_DIR/scripts/lib/ensure-go-bin-path.sh"
 
-# Load centralized tool list
-# shellcheck source=../scripts/lib/go-tools.sh
-source "$PROJECT_DIR/scripts/lib/go-tools.sh"
-
-# Install Go tools using shared script and centralized list
-for tool_entry in "${GO_TOOLS[@]}"; do
-  IFS='|' read -r tool_name install_path <<< "$tool_entry"
-  "$PROJECT_DIR/scripts/lib/install-go-tool.sh" "$tool_name" "$install_path"
-done
+# Install Go tools from .go-tools file
+"$PROJECT_DIR/scripts/install-go-tools.sh"
 
 # Install shellcheck using shared script
 "$PROJECT_DIR/scripts/lib/install-shellcheck.sh"
