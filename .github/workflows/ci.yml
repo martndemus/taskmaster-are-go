@@ -66,13 +66,3 @@ jobs:
           go-version: stable
       - name: Run unit tests
         run: go test -v -race ./...
-  integration-test:
-    name: Integration Tests
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v6
-      - uses: actions/setup-go@v6
-        with:
-          go-version: stable
-      - name: Run integration tests
-        run: go test -v -race -tags=integration ./...

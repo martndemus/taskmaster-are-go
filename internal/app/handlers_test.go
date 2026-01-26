@@ -4,6 +4,8 @@ import (
 	"net/http"
 	"net/http/httptest"
 	"testing"
+
+	u "taskmaster-are-go/internal/testutil"
 )
 
 func TestRootReturns200(t *testing.T) {
@@ -64,4 +66,13 @@ func TestHealthcheckReturns200OK(t *testing.T) {
 	if rr.Body.String() != expected {
 		t.Errorf("handler returned unexpected body: got %v want %v", rr.Body.String(), expected)
 	}
+}
+
+func TestRootContainsLinkToNewTask(t *testing.T) {
+	rr := u.HTTPGet(t, http.HandlerFunc(RootHandler), "/")
+	u.ExpectStatus(t, rr, http.StatusOK)
+	u.ExpectHeader(t, rr, "Content-Type", "text/html")
+
+	doc := u.ParseHTML(t, rr)
+	u.ExpectSelector(t, doc, `a[href="/tasks/new"]`)
 }

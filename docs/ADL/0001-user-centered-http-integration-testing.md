@@ -122,3 +122,24 @@ Consequences
 -	Use integration tests for user-facing workflows (forms, redirects, page content)
 -	Continue using `httptest.NewRecorder` for isolated handler unit tests
 -	Prefer semantic selectors (`form[action=...]`, `.error-message`) over structural ones (`div > div > form`\)
+
+Addendum (2026-01-26)
+---------------------
+
+After implementing the integration testing pattern, we discovered that the same expressive test style can be achieved at the unit test level using `httptest.NewRecorder` instead of `httptest.NewServer`. This approach:
+
+-	**Eliminates TCP/IP overhead**: Direct handler invocation is faster than real HTTP
+-	**Maintains the same abstraction**: Test helpers use identical signatures, just operating on `*httptest.ResponseRecorder` instead of `*http.Response`
+-	**Preserves CSS selector assertions**: goquery-based HTML assertions work identically
+
+The unit test helpers in `internal/testutil/` mirror the integration test helpers:
+
+| Integration (`*http.Response`\) | Unit (`*httptest.ResponseRecorder`\) |
+|---------------------------------|--------------------------------------|
+| `HTTPGet(t, server, path)`      | `HTTPGet(t, handler, path)`          |
+| `ExpectStatus(t, resp, ...)`    | `ExpectStatus(t, rr, ...)`           |
+| `ExpectHeader(t, resp, ...)`    | `ExpectHeader(t, rr, ...)`           |
+| `ParseHTML(t, resp)`            | `ParseHTML(t, rr)`                   |
+| `ExpectSelector(t, doc, ...)`   | `ExpectSelector(t, doc, ...)`        |
+
+**Revised guidance:** Prefer unit tests with `httptest.NewRecorder` for handler testing. Reserve full integration tests (`httptest.NewServer`) only when testing behaviors that require the complete HTTP stack (e.g., redirect chains across multiple handlers, cookie handling across requests).

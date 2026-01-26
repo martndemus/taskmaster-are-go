@@ -26,22 +26,14 @@ This project follows strict Test-Driven Development:
 
 ### Running Tests
 
-Unit tests only:
-
 ```bash
 go test -v ./...
 ```
 
-Integration tests only:
+With race detection:
 
 ```bash
-go test -v -tags=integration ./integration/...
-```
-
-All tests (unit + integration):
-
-```bash
-go test -v -race -tags=integration ./...
+go test -v -race ./...
 ```
 
 ### Adding New Features
@@ -69,7 +61,6 @@ This project includes a pre-commit hook that runs before each commit to ensure c
 	-	**shellcheck**: Lints shell scripts for common issues
 	-	**golangci-lint run**: Runs linting checks
 -	**Unit tests**: Runs the unit test suite with race detection
--	**Integration tests**: Runs integration tests with the `integration` build tag
 
 ### Required Tools
 

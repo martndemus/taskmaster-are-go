@@ -1,7 +1,7 @@
 package testutil
 
 import (
-	"net/http"
+	"net/http/httptest"
 	"strings"
 	"testing"
 
@@ -13,17 +13,11 @@ type Document struct {
 	*goquery.Document
 }
 
-// ParseHTML parses the response body as HTML and returns a Document.
-func ParseHTML(t *testing.T, resp *http.Response) *Document {
+// ParseHTML parses the recorder body as HTML and returns a Document.
+func ParseHTML(t *testing.T, rr *httptest.ResponseRecorder) *Document {
 	t.Helper()
 
-	defer func() {
-		if err := resp.Body.Close(); err != nil {
-			t.Errorf("failed to close response body: %v", err)
-		}
-	}()
-
-	doc, err := goquery.NewDocumentFromReader(resp.Body)
+	doc, err := goquery.NewDocumentFromReader(strings.NewReader(rr.Body.String()))
 	if err != nil {
 		t.Fatalf("failed to parse HTML: %v", err)
 	}
