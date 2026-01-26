@@ -44,10 +44,34 @@ Endpoints
 Testing
 -------
 
-Run all tests:
+### Unit Tests
+
+Run unit tests only:
 
 ```bash
 go test -v ./...
+```
+
+### Integration Tests
+
+Integration tests use the `integration` build tag and test the application with a real HTTP server. Run integration tests only:
+
+```bash
+go test -v -tags=integration ./integration/...
+```
+
+### All Tests
+
+Run both unit and integration tests:
+
+```bash
+go test -v -tags=integration ./...
+```
+
+With race detection (recommended):
+
+```bash
+go test -v -race -tags=integration ./...
 ```
 
 Development
