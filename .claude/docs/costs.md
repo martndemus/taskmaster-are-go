@@ -104,22 +104,26 @@ For example, this PreToolUse hook filters test output to show only failures:
 ```
 Add this to your [settings.json](/en/settings#settings-files) to run the hook before every Bash command:
 
-```json  theme={null}
-{
-  "hooks": {
-    "PreToolUse": [
+```
+
+json theme={null} { "hooks": {
+
+```
+"PreToolUse": [
+  {
+    "matcher": "Bash",
+    "hooks": [
       {
-        "matcher": "Bash",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "~/.claude/hooks/filter-test-output.sh"
-          }
-        ]
+        "type": "command",
+        "command": "~/.claude/hooks/filter-test-output.sh"
       }
     ]
   }
-}
+]
+```
+
+\} }
+
 ```
 ```
 
@@ -130,18 +134,15 @@ Add this to your [settings.json](/en/settings#settings-files) to run the hook be
 ```
 The hook calls this script, which checks if the command is a test runner and modifies it to show only failures:
 
-```bash  theme={null}
-#!/bin/bash
-input=$(cat)
-cmd=$(echo "$input" | jq -r '.tool_input.command')
+```
 
-# If running tests, filter to show only failures
-if [[ "$cmd" =~ ^(npm test|pytest|go test) ]]; then
-  filtered_cmd="$cmd 2>&1 | grep -A 5 -E '(FAIL|ERROR|error:)' | head -100"
-  echo "{\"hookSpecificOutput\":{\"hookEventName\":\"PreToolUse\",\"permissionDecision\":\"allow\",\"updatedInput\":{\"command\":\"$filtered_cmd\"}}}"
-else
-  echo "{}"
-fi
+bash theme={null} #!/bin/bash input=$(cat) cmd=$(echo "$input" | jq -r '.tool_input.command')
+
+If running tests, filter to show only failures
+==============================================
+
+if \[[ "$cmd" =~ ^(npm test|pytest|go test) ]]; then filtered_cmd="$cmd 2>&1 | grep -A 5 -E '(FAIL|ERROR|error:)' | head -100" echo "{\"hookSpecificOutput\":{\"hookEventName\":\"PreToolUse\",\"permissionDecision\":\"allow\",\"updatedInput\":{\"command\":\"$filtered_cmd\"}}}" else echo "{}" fi
+
 ```
 ```
 

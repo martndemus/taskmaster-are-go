@@ -56,9 +56,10 @@ The recommended workflow has four phases:
 ```
 Enter Plan Mode. Claude reads files and answers questions without making changes.
 
-```txt claude (Plan Mode) theme={null}
-read /src/auth and understand how we handle sessions and login.
-also look at how we manage environment variables for secrets.
+```
+
+txt claude (Plan Mode) theme={null} read /src/auth and understand how we handle sessions and login. also look at how we manage environment variables for secrets.
+
 ```
 ```
 
@@ -69,9 +70,10 @@ also look at how we manage environment variables for secrets.
 ```
 Ask Claude to create a detailed implementation plan.
 
-```txt claude (Plan Mode) theme={null}
-I want to add Google OAuth. What files need to change?
-What's the session flow? Create a plan.
+```
+
+txt claude (Plan Mode) theme={null} I want to add Google OAuth. What files need to change? What's the session flow? Create a plan.
+
 ```
 ```
 
@@ -82,9 +84,10 @@ What's the session flow? Create a plan.
 ```
 Switch back to Normal Mode and let Claude code, verifying against its plan.
 
-```txt claude (Normal Mode) theme={null}
-implement the OAuth flow from your plan. write tests for the
-callback handler, run the test suite and fix any failures.
+```
+
+txt claude (Normal Mode) theme={null} implement the OAuth flow from your plan. write tests for the callback handler, run the test suite and fix any failures.
+
 ```
 ```
 
@@ -95,8 +98,10 @@ callback handler, run the test suite and fix any failures.
 ```
 Ask Claude to commit with a descriptive message and create a PR.
 
-```txt claude (Normal Mode) theme={null}
-commit with a descriptive message and open a PR
+```
+
+txt claude (Normal Mode) theme={null} commit with a descriptive message and open a PR
+
 ```
 ```
 
@@ -487,11 +492,16 @@ Have Claude list all files that need migrating (e.g., `list all 2,000 Python fil
 <Step title="Write a script to loop through the list">
 
 ```
-```bash  theme={null}
-for file in $(cat files.txt); do
-  claude -p "Migrate $file from React to Vue. Return OK or FAIL." \
-    --allowedTools "Edit,Bash(git commit:*)"
+```
+
+bash theme={null} for file in $(cat files.txt); do claude -p "Migrate $file from React to Vue. Return OK or FAIL."
+
+```
+--allowedTools "Edit,Bash(git commit:*)"
+```
+
 done
+
 ```
 ```
 

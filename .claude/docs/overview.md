@@ -24,20 +24,26 @@ To install Claude Code, use one of the following methods:
 ```
 **macOS, Linux, WSL:**
 
-```bash  theme={null}
-curl -fsSL https://claude.ai/install.sh | bash
+```
+
+bash theme={null} curl -fsSL https://claude.ai/install.sh | bash
+
 ```
 
 **Windows PowerShell:**
 
-```powershell  theme={null}
-irm https://claude.ai/install.ps1 | iex
+```
+
+powershell theme={null} irm https://claude.ai/install.ps1 | iex
+
 ```
 
 **Windows CMD:**
 
-```batch  theme={null}
-curl -fsSL https://claude.ai/install.cmd -o install.cmd && install.cmd && del install.cmd
+```
+
+batch theme={null} curl -fsSL https://claude.ai/install.cmd -o install.cmd && install.cmd && del install.cmd
+
 ```
 
 <Info>
@@ -50,8 +56,10 @@ curl -fsSL https://claude.ai/install.cmd -o install.cmd && install.cmd && del in
 <Tab title="Homebrew">
 
 ```
-```sh  theme={null}
-brew install --cask claude-code
+```
+
+sh theme={null} brew install --cask claude-code
+
 ```
 
 <Info>
@@ -64,8 +72,10 @@ brew install --cask claude-code
 <Tab title="WinGet">
 
 ```
-```powershell  theme={null}
-winget install Anthropic.ClaudeCode
+```
+
+powershell theme={null} winget install Anthropic.ClaudeCode
+
 ```
 
 <Info>

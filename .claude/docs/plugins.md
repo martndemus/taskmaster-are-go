@@ -58,8 +58,10 @@ This quickstart walks you through creating a plugin with a custom skill. You'll 
 ```
 Every plugin lives in its own directory containing a manifest and your skills, agents, or hooks. Create one now:
 
-```bash  theme={null}
-mkdir my-first-plugin
+```
+
+bash theme={null} mkdir my-first-plugin
+
 ```
 ```
 
@@ -72,21 +74,18 @@ The manifest file at `.claude-plugin/plugin.json` defines your plugin's identity
 
 Create the `.claude-plugin` directory inside your plugin folder:
 
-```bash  theme={null}
-mkdir my-first-plugin/.claude-plugin
+```
+
+bash theme={null} mkdir my-first-plugin/.claude-plugin
+
 ```
 
 Then create `my-first-plugin/.claude-plugin/plugin.json` with this content:
 
-```json my-first-plugin/.claude-plugin/plugin.json theme={null}
-{
-"name": "my-first-plugin",
-"description": "A greeting plugin to learn the basics",
-"version": "1.0.0",
-"author": {
-"name": "Your Name"
-}
-}
+```
+
+json my-first-plugin/.claude-plugin/plugin.json theme={null} { "name": "my-first-plugin", "description": "A greeting plugin to learn the basics", "version": "1.0.0", "author": { "name": "Your Name" } }
+
 ```
 
 | Field         | Purpose                                                                                                |
@@ -108,19 +107,26 @@ Skills live in the `skills/` directory. Each skill is a folder containing a `SKI
 
 Create a skill directory in your plugin folder:
 
-```bash  theme={null}
-mkdir -p my-first-plugin/skills/hello
+```
+
+bash theme={null} mkdir -p my-first-plugin/skills/hello
+
 ```
 
 Then create `my-first-plugin/skills/hello/SKILL.md` with this content:
 
-```markdown my-first-plugin/skills/hello/SKILL.md theme={null}
----
+```
+
+markdown my-first-plugin/skills/hello/SKILL.md theme={null}
+-----------------------------------------------------------
+
 description: Greet the user with a friendly message
+
 disable-model-invocation: true
----
+------------------------------
 
 Greet the user warmly and ask how you can help them today.
+
 ```
 ```
 
@@ -131,14 +137,18 @@ Greet the user warmly and ask how you can help them today.
 ```
 Run Claude Code with the `--plugin-dir` flag to load your plugin:
 
-```bash  theme={null}
-claude --plugin-dir ./my-first-plugin
+```
+
+bash theme={null} claude --plugin-dir ./my-first-plugin
+
 ```
 
 Once Claude Code starts, try your new command:
 
-```shell  theme={null}
-/my-first-plugin:hello
+```
+
+shell theme={null} /my-first-plugin:hello
+
 ```
 
 You'll see Claude respond with a greeting. Run `/help` to see your command listed under the plugin namespace.
@@ -159,20 +169,27 @@ Make your skill dynamic by accepting user input. The `$ARGUMENTS` placeholder ca
 
 Update your `hello.md` file:
 
-```markdown my-first-plugin/commands/hello.md theme={null}
----
-description: Greet the user with a personalized message
----
+```
 
-# Hello Command
+markdown my-first-plugin/commands/hello.md theme={null}
+-------------------------------------------------------
+
+description: Greet the user with a personalized message
+-------------------------------------------------------
+
+Hello Command
+=============
 
 Greet the user named "$ARGUMENTS" warmly and ask how you can help them today. Make the greeting personal and encouraging.
+
 ```
 
 Restart Claude Code to pick up the changes, then try the command with your name:
 
-```shell  theme={null}
-/my-first-plugin:hello Alex
+```
+
+shell theme={null} /my-first-plugin:hello Alex
+
 ```
 
 Claude will greet you by name. For more on passing arguments to skills, see [Skills](/en/skills#pass-arguments-to-skills).
@@ -325,18 +342,18 @@ If you already have skills or hooks in your `.claude/` directory, you can conver
 ```
 Create a new plugin directory:
 
-```bash  theme={null}
-mkdir -p my-plugin/.claude-plugin
+```
+
+bash theme={null} mkdir -p my-plugin/.claude-plugin
+
 ```
 
 Create the manifest file at `my-plugin/.claude-plugin/plugin.json`:
 
-```json my-plugin/.claude-plugin/plugin.json theme={null}
-{
-  "name": "my-plugin",
-  "description": "Migrated from standalone configuration",
-  "version": "1.0.0"
-}
+```
+
+json my-plugin/.claude-plugin/plugin.json theme={null} { "name": "my-plugin", "description": "Migrated from standalone configuration", "version": "1.0.0" }
+
 ```
 ```
 
@@ -347,15 +364,25 @@ Create the manifest file at `my-plugin/.claude-plugin/plugin.json`:
 ```
 Copy your existing configurations to the plugin directory:
 
-```bash  theme={null}
-# Copy commands
+```
+
+bash theme={null}
+
+Copy commands
+=============
+
 cp -r .claude/commands my-plugin/
 
-# Copy agents (if any)
+Copy agents (if any)
+====================
+
 cp -r .claude/agents my-plugin/
 
-# Copy skills (if any)
+Copy skills (if any)
+====================
+
 cp -r .claude/skills my-plugin/
+
 ```
 ```
 
@@ -366,23 +393,29 @@ cp -r .claude/skills my-plugin/
 ```
 If you have hooks in your settings, create a hooks directory:
 
-```bash  theme={null}
-mkdir my-plugin/hooks
+```
+
+bash theme={null} mkdir my-plugin/hooks
+
 ```
 
 Create `my-plugin/hooks/hooks.json` with your hooks configuration. Copy the `hooks` object from your `.claude/settings.json` or `settings.local.json`—the format is the same:
 
-```json my-plugin/hooks/hooks.json theme={null}
-{
-  "hooks": {
-    "PostToolUse": [
-      {
-        "matcher": "Write|Edit",
-        "hooks": [{ "type": "command", "command": "npm run lint:fix $FILE" }]
-      }
-    ]
+```
+
+json my-plugin/hooks/hooks.json theme={null} { "hooks": {
+
+```
+"PostToolUse": [
+  {
+    "matcher": "Write|Edit",
+    "hooks": [{ "type": "command", "command": "npm run lint:fix $FILE" }]
   }
-}
+]
+```
+
+\} }
+
 ```
 ```
 
@@ -393,8 +426,10 @@ Create `my-plugin/hooks/hooks.json` with your hooks configuration. Copy the `hoo
 ```
 Load your plugin to verify everything works:
 
-```bash  theme={null}
-claude --plugin-dir ./my-plugin
+```
+
+bash theme={null} claude --plugin-dir ./my-plugin
+
 ```
 
 Test each component: run your commands, check agents appear in `/agents`, and verify hooks trigger correctly.

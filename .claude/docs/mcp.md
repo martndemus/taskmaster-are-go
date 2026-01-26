@@ -361,8 +361,10 @@ Many cloud-based MCP servers require authentication. Claude Code supports OAuth 
 ```
 For example:
 
-```bash  theme={null}
-claude mcp add --transport http sentry https://mcp.sentry.dev/mcp
+```
+
+bash theme={null} claude mcp add --transport http sentry https://mcp.sentry.dev/mcp
+
 ```
 ```
 
@@ -374,231 +376,296 @@ claude mcp add --transport http sentry https://mcp.sentry.dev/mcp
 In Claude code, use the command:
 
 ```
+
 > /mcp
+>
+> ```
+> >
+> > Then follow the steps in your browser to login.
+> > ```
+>
+> </Step> </Steps>
+>
+> <Tip> Tips:
+>
+> -   Authentication tokens are stored securely and refreshed automatically
+> -   Use "Clear authentication" in the `/mcp` menu to revoke access
+> -   If your browser doesn't open automatically, copy the provided URL
+> -   OAuth authentication works with HTTP servers</Tip>
+>
+> Add MCP servers from JSON configuration
+> ---------------------------------------
+>
+> If you have a JSON configuration for an MCP server, you can add it directly:
+>
+> <Steps> <Step title="Add an MCP server from JSON">
+>
+> ```
+>
+> ```
+>
+> bash theme={null}
+>
+> Basic syntax
+> ============
+>
+> claude mcp add-json <name> '<json>'
+>
+> Example: Adding an HTTP server with JSON configuration
+> ======================================================
+>
+> claude mcp add-json weather-api '{"type":"http","url":"https://api.weather.com/mcp","headers":{"Authorization":"Bearer token"}}'
+>
+> Example: Adding a stdio server with JSON configuration
+> ======================================================
+>
+> claude mcp add-json local-weather '{"type":"stdio","command":"/path/to/weather-cli","args":["--api-key","abc123"],"env":{"CACHE_DIR":"/tmp"}}'
+>
+> ```
+>
+> ```
+>
+> </Step>
+>
+> <Step title="Verify the server was added">
+>
+> ```
+>
+> ```
+>
+> bash theme={null} claude mcp get weather-api
+>
+> ```
+>
+> ```
+>
+> </Step> </Steps>
+>
+> <Tip> Tips:
+>
+> -   Make sure the JSON is properly escaped in your shell
+> -   The JSON must conform to the MCP server configuration schema
+> -   You can use `--scope user` to add the server to your user configuration instead of the project-specific one</Tip>
+>
+> Import MCP servers from Claude Desktop
+> --------------------------------------
+>
+> If you've already configured MCP servers in Claude Desktop, you can import them:
+>
+> <Steps> <Step title="Import servers from Claude Desktop">
+>
+> ```
+>
+> ```
+>
+> bash theme={null}
+>
+> Basic syntax
+> ============
+>
+> claude mcp add-from-claude-desktop
+>
+> ```
+>
+> ```
+>
+> </Step>
+>
+> <Step title="Select which servers to import">
+>
+> ```
+>
+> After running the command, you'll see an interactive dialog that allows you to select which servers you want to import.
+>
+> ```
+>
+> </Step>
+>
+> <Step title="Verify the servers were imported">
+>
+> ```
+>
+> ```
+>
+> bash theme={null} claude mcp list
+>
+> ```
+>
+> ```
+>
+> </Step> </Steps>
+>
+> <Tip> Tips:
+>
+> -   This feature only works on macOS and Windows Subsystem for Linux (WSL)
+> -   It reads the Claude Desktop configuration file from its standard location on those platforms
+> -   Use the `--scope user` flag to add servers to your user configuration
+> -   Imported servers will have the same names as in Claude Desktop
+> -   If servers with the same names already exist, they will get a numerical suffix (for example, `server_1`\)</Tip>
+>
+> Use Claude Code as an MCP server
+> --------------------------------
+>
+> You can use Claude Code itself as an MCP server that other applications can connect to:
+>
+> ```
+>
+> bash
+>
+> Start Claude as a stdio MCP server
+> ==================================
+>
+> claude mcp serve
+>
+> ```
+>
+> You can use this in Claude Desktop by adding this configuration to claude\_desktop\_config.json:
+>
+> ```
+>
+> json { "mcpServers": {
+>
+> ```
+> "claude-code": {
+>   "type": "stdio",
+>   "command": "claude",
+>   "args": ["mcp", "serve"],
+>   "env": {}
+> }
+> ```
+>
+> \} }
+>
+> ```
+>
+> <Warning> **Configuring the executable path**: The `command` field must reference the Claude Code executable. If the `claude` command is not in your system's PATH, you'll need to specify the full path to the executable.
+>
+> To find the full path:
+>
+> ```
+>
+> bash which claude
+>
+> ```
+>
+> Then use the full path in your configuration:
+>
+> ```
+>
+> json {
+>
+> ```
+> "mcpServers": {
+>   "claude-code": {
+>     "type": "stdio",
+>     "command": "/full/path/to/claude",
+>     "args": ["mcp", "serve"],
+>     "env": {}
+>   }
+> }
+> ```
+>
+> \}
+>
+> ```
+>
+> Without the correct executable path, you'll encounter errors like `spawn claude ENOENT`. </Warning>
+>
+> <Tip> Tips:
+>
+> -   The server provides access to Claude's tools like View, Edit, LS, etc.
+> -   In Claude Desktop, try asking Claude to read files in a directory, make edits, and more.
+> -   Note that this MCP server is only exposing Claude Code's tools to your MCP client, so your own client is responsible for implementing user confirmation for individual tool calls.</Tip>
+>
+> MCP output limits and warnings
+> ------------------------------
+>
+> When MCP tools produce large outputs, Claude Code helps manage the token usage to prevent overwhelming your conversation context:
+>
+> -   **Output warning threshold**: Claude Code displays a warning when any MCP tool output exceeds 10,000 tokens
+> -   **Configurable limit**: You can adjust the maximum allowed MCP output tokens using the `MAX_MCP_OUTPUT_TOKENS` environment variable
+> -   **Default limit**: The default maximum is 25,000 tokens
+>
+> To increase the limit for tools that produce large outputs:
+>
+> ```
+>
+> bash
+>
+> Set a higher limit for MCP tool outputs
+> =======================================
+>
+> export MAX_MCP_OUTPUT_TOKENS=50000 claude
+>
+> ```
+>
+> This is particularly useful when working with MCP servers that:
+>
+> -   Query large datasets or databases
+> -   Generate detailed reports or documentation
+> -   Process extensive log files or debugging information
+>
+> <Warning> If you frequently encounter output warnings with specific MCP servers, consider increasing the limit or configuring the server to paginate or filter its responses. </Warning>
+>
+> Use MCP resources
+> -----------------
+>
+> MCP servers can expose resources that you can reference using @ mentions, similar to how you reference files.
+>
+> ### Reference MCP resources
+>
+> <Steps> <Step title="List available resources">
+>
+> ```
+>
+> Type `@` in your prompt to see available resources from all connected MCP servers. Resources appear alongside files in the autocomplete menu.
+>
+> ```
+>
+> </Step>
+>
+> <Step title="Reference a specific resource">
+>
+> ```
+>
+> Use the format `@server:protocol://resource/path` to reference a resource:
+
 ```
 
-Then follow the steps in your browser to login.
-```
-
-</Step> </Steps>
-
-<Tip> Tips:
-
--	Authentication tokens are stored securely and refreshed automatically
--	Use "Clear authentication" in the `/mcp` menu to revoke access
--	If your browser doesn't open automatically, copy the provided URL
--	OAuth authentication works with HTTP servers</Tip>
-
-Add MCP servers from JSON configuration
----------------------------------------
-
-If you have a JSON configuration for an MCP server, you can add it directly:
-
-<Steps> <Step title="Add an MCP server from JSON">
-
-```
-```bash  theme={null}
-# Basic syntax
-claude mcp add-json <name> '<json>'
-
-# Example: Adding an HTTP server with JSON configuration
-claude mcp add-json weather-api '{"type":"http","url":"https://api.weather.com/mcp","headers":{"Authorization":"Bearer token"}}'
-
-# Example: Adding a stdio server with JSON configuration
-claude mcp add-json local-weather '{"type":"stdio","command":"/path/to/weather-cli","args":["--api-key","abc123"],"env":{"CACHE_DIR":"/tmp"}}'
-```
-```
-
-</Step>
-
-<Step title="Verify the server was added">
-
-```
-```bash  theme={null}
-claude mcp get weather-api
-```
-```
-
-</Step> </Steps>
-
-<Tip> Tips:
-
--	Make sure the JSON is properly escaped in your shell
--	The JSON must conform to the MCP server configuration schema
--	You can use `--scope user` to add the server to your user configuration instead of the project-specific one</Tip>
-
-Import MCP servers from Claude Desktop
---------------------------------------
-
-If you've already configured MCP servers in Claude Desktop, you can import them:
-
-<Steps> <Step title="Import servers from Claude Desktop">
-
-```
-```bash  theme={null}
-# Basic syntax
-claude mcp add-from-claude-desktop
-```
-```
-
-</Step>
-
-<Step title="Select which servers to import">
-
-```
-After running the command, you'll see an interactive dialog that allows you to select which servers you want to import.
-```
-
-</Step>
-
-<Step title="Verify the servers were imported">
-
-```
-```bash  theme={null}
-claude mcp list
-```
-```
-
-</Step> </Steps>
-
-<Tip> Tips:
-
--	This feature only works on macOS and Windows Subsystem for Linux (WSL)
--	It reads the Claude Desktop configuration file from its standard location on those platforms
--	Use the `--scope user` flag to add servers to your user configuration
--	Imported servers will have the same names as in Claude Desktop
--	If servers with the same names already exist, they will get a numerical suffix (for example, `server_1`\)</Tip>
-
-Use Claude Code as an MCP server
---------------------------------
-
-You can use Claude Code itself as an MCP server that other applications can connect to:
-
-```bash
-# Start Claude as a stdio MCP server
-claude mcp serve
-```
-
-You can use this in Claude Desktop by adding this configuration to claude\_desktop\_config.json:
-
-```json
-{
-  "mcpServers": {
-    "claude-code": {
-      "type": "stdio",
-      "command": "claude",
-      "args": ["mcp", "serve"],
-      "env": {}
-    }
-  }
-}
-```
-
-<Warning> **Configuring the executable path**: The `command` field must reference the Claude Code executable. If the `claude` command is not in your system's PATH, you'll need to specify the full path to the executable.
-
-To find the full path:
-
-```bash
-  which claude
-```
-
-Then use the full path in your configuration:
-
-```json
-  {
-    "mcpServers": {
-      "claude-code": {
-        "type": "stdio",
-        "command": "/full/path/to/claude",
-        "args": ["mcp", "serve"],
-        "env": {}
-      }
-    }
-  }
-```
-
-Without the correct executable path, you'll encounter errors like `spawn claude ENOENT`. </Warning>
-
-<Tip> Tips:
-
--	The server provides access to Claude's tools like View, Edit, LS, etc.
--	In Claude Desktop, try asking Claude to read files in a directory, make edits, and more.
--	Note that this MCP server is only exposing Claude Code's tools to your MCP client, so your own client is responsible for implementing user confirmation for individual tool calls.</Tip>
-
-MCP output limits and warnings
-------------------------------
-
-When MCP tools produce large outputs, Claude Code helps manage the token usage to prevent overwhelming your conversation context:
-
--	**Output warning threshold**: Claude Code displays a warning when any MCP tool output exceeds 10,000 tokens
--	**Configurable limit**: You can adjust the maximum allowed MCP output tokens using the `MAX_MCP_OUTPUT_TOKENS` environment variable
--	**Default limit**: The default maximum is 25,000 tokens
-
-To increase the limit for tools that produce large outputs:
-
-```bash
-# Set a higher limit for MCP tool outputs
-export MAX_MCP_OUTPUT_TOKENS=50000
-claude
-```
-
-This is particularly useful when working with MCP servers that:
-
--	Query large datasets or databases
--	Generate detailed reports or documentation
--	Process extensive log files or debugging information
-
-<Warning> If you frequently encounter output warnings with specific MCP servers, consider increasing the limit or configuring the server to paginate or filter its responses. </Warning>
-
-Use MCP resources
------------------
-
-MCP servers can expose resources that you can reference using @ mentions, similar to how you reference files.
-
-### Reference MCP resources
-
-<Steps> <Step title="List available resources">
-
-```
-Type `@` in your prompt to see available resources from all connected MCP servers. Resources appear alongside files in the autocomplete menu.
-```
-
-</Step>
-
-<Step title="Reference a specific resource">
-
-```
-Use the format `@server:protocol://resource/path` to reference a resource:
-
-```
 > Can you analyze @github:issue://123 and suggest a fix?
-```
-
-```
+>
+> ```
+>
+> ```
+>
 > Please review the API documentation at @docs:file://api/authentication
-```
-```
+>
+> ```
+> ```
 
 </Step>
 
 <Step title="Multiple resource references">
 
 ```
+
 You can reference multiple resources in a single prompt:
 
 ```
+
 > Compare @postgres:schema://users with @docs:file://database/user-model
-```
-```
+>
+> ```
+> ```
 
 </Step> </Steps>
 
 <Tip> Tips:
 
--	Resources are automatically fetched and included as attachments when referenced
--	Resource paths are fuzzy-searchable in the @ mention autocomplete
--	Claude Code automatically provides tools to list and read MCP resources when servers support them
--	Resources can contain any type of content that the MCP server provides (text, JSON, structured data, etc.)</Tip>
+-   Resources are automatically fetched and included as attachments when referenced
+-   Resource paths are fuzzy-searchable in the @ mention autocomplete
+-   Claude Code automatically provides tools to list and read MCP resources when servers support them
+-   Resources can contain any type of content that the MCP server provides (text, JSON, structured data, etc.)</Tip>
 
 Scale with MCP Tool Search
 --------------------------
@@ -609,10 +676,10 @@ When you have many MCP servers configured, tool definitions can consume a signif
 
 Claude Code automatically enables Tool Search when your MCP tool descriptions would consume more than 10% of the context window. You can [adjust this threshold](#configure-tool-search) or disable tool search entirely. When triggered:
 
-1.	MCP tools are deferred rather than loaded into context upfront
-2.	Claude uses a search tool to discover relevant MCP tools when needed
-3.	Only the tools Claude actually needs are loaded into context
-4.	MCP tools continue to work exactly as before from your perspective
+1.  MCP tools are deferred rather than loaded into context upfront
+2.  Claude uses a search tool to discover relevant MCP tools when needed
+3.  Only the tools Claude actually needs are loaded into context
+4.  MCP tools continue to work exactly as before from your perspective
 
 ### For MCP server authors
 
@@ -620,9 +687,9 @@ If you're building an MCP server, the server instructions field becomes more use
 
 Add clear, descriptive server instructions that explain:
 
--	What category of tasks your tools handle
--	When Claude should search for your tools
--	Key capabilities your server provides
+-   What category of tasks your tools handle
+-   When Claude should search for your tools
+-   Key capabilities your server provides
 
 ### Configure tool search
 
@@ -637,24 +704,36 @@ Control tool search behavior with the `ENABLE_TOOL_SEARCH` environment variable:
 | `true`     | Always enabled                                                                     |
 | `false`    | Disabled, all MCP tools loaded upfront                                             |
 
-```bash
-# Use a custom 5% threshold
+```
+
+bash
+
+Use a custom 5% threshold
+=========================
+
 ENABLE_TOOL_SEARCH=auto:5 claude
 
-# Disable tool search entirely
+Disable tool search entirely
+============================
+
 ENABLE_TOOL_SEARCH=false claude
+
 ```
 
 Or set the value in your [settings.json `env` field](/en/settings#available-settings).
 
 You can also disable the MCPSearch tool specifically using the `disallowedTools` setting:
 
-```json
-{
-  "permissions": {
-    "deny": ["MCPSearch"]
-  }
-}
+```
+
+json { "permissions": {
+
+```
+"deny": ["MCPSearch"]
+```
+
+\} }
+
 ```
 
 Use MCP prompts as commands
@@ -667,7 +746,9 @@ MCP servers can expose prompts that become available as commands in Claude Code.
 <Steps> <Step title="Discover available prompts">
 
 ```
+
 Type `/` to see all available commands, including those from MCP servers. MCP prompts appear with the format `/mcp__servername__promptname`.
+
 ```
 
 </Step>
@@ -675,49 +756,57 @@ Type `/` to see all available commands, including those from MCP servers. MCP pr
 <Step title="Execute a prompt without arguments">
 
 ```
+
 ```
-> /mcp__github__list_prs
-```
-```
+
+> /mcp**github**list_prs
+>
+> ```
+> ```
 
 </Step>
 
 <Step title="Execute a prompt with arguments">
 
 ```
+
 Many prompts accept arguments. Pass them space-separated after the command:
 
 ```
-> /mcp__github__pr_review 456
-```
 
-```
-> /mcp__jira__create_issue "Bug in login flow" high
-```
-```
+> /mcp**github**pr_review 456
+>
+> ```
+>
+> ```
+>
+> /mcp**jira**create_issue "Bug in login flow" high
+>
+> ```
+> ```
 
 </Step> </Steps>
 
 <Tip> Tips:
 
--	MCP prompts are dynamically discovered from connected servers
--	Arguments are parsed based on the prompt's defined parameters
--	Prompt results are injected directly into the conversation
--	Server and prompt names are normalized (spaces become underscores)</Tip>
+-   MCP prompts are dynamically discovered from connected servers
+-   Arguments are parsed based on the prompt's defined parameters
+-   Prompt results are injected directly into the conversation
+-   Server and prompt names are normalized (spaces become underscores)</Tip>
 
 Managed MCP configuration
 -------------------------
 
 For organizations that need centralized control over MCP servers, Claude Code supports two configuration options:
 
-1.	**Exclusive control with `managed-mcp.json`**: Deploy a fixed set of MCP servers that users cannot modify or extend
-2.	**Policy-based control with allowlists/denylists**: Allow users to add their own servers, but restrict which ones are permitted
+1.  **Exclusive control with `managed-mcp.json`**: Deploy a fixed set of MCP servers that users cannot modify or extend
+2.  **Policy-based control with allowlists/denylists**: Allow users to add their own servers, but restrict which ones are permitted
 
 These options allow IT administrators to:
 
--	**Control which MCP servers employees can access**: Deploy a standardized set of approved MCP servers across the organization
--	**Prevent unauthorized MCP servers**: Restrict users from adding unapproved MCP servers
--	**Disable MCP entirely**: Remove MCP functionality completely if needed
+-   **Control which MCP servers employees can access**: Deploy a standardized set of approved MCP servers across the organization
+-   **Prevent unauthorized MCP servers**: Restrict users from adding unapproved MCP servers
+-   **Disable MCP entirely**: Remove MCP functionality completely if needed
 
 ### Option 1: Exclusive control with managed-mcp.json
 
@@ -725,35 +814,39 @@ When you deploy a `managed-mcp.json` file, it takes **exclusive control** over a
 
 System administrators deploy the configuration file to a system-wide directory:
 
--	macOS: `/Library/Application Support/ClaudeCode/managed-mcp.json`
--	Linux and WSL: `/etc/claude-code/managed-mcp.json`
--	Windows: `C:\Program Files\ClaudeCode\managed-mcp.json`
+-   macOS: `/Library/Application Support/ClaudeCode/managed-mcp.json`
+-   Linux and WSL: `/etc/claude-code/managed-mcp.json`
+-   Windows: `C:\Program Files\ClaudeCode\managed-mcp.json`
 
 <Note> These are system-wide paths (not user home directories like `~/Library/...`) that require administrator privileges. They are designed to be deployed by IT administrators. </Note>
 
 The `managed-mcp.json` file uses the same format as a standard `.mcp.json` file:
 
-```json
-{
-  "mcpServers": {
-    "github": {
-      "type": "http",
-      "url": "https://api.githubcopilot.com/mcp/"
-    },
-    "sentry": {
-      "type": "http",
-      "url": "https://mcp.sentry.dev/mcp"
-    },
-    "company-internal": {
-      "type": "stdio",
-      "command": "/usr/local/bin/company-mcp-server",
-      "args": ["--config", "/etc/company/mcp-config.json"],
-      "env": {
-        "COMPANY_API_URL": "https://internal.company.com"
-      }
-    }
+```
+
+json { "mcpServers": {
+
+```
+"github": {
+  "type": "http",
+  "url": "https://api.githubcopilot.com/mcp/"
+},
+"sentry": {
+  "type": "http",
+  "url": "https://mcp.sentry.dev/mcp"
+},
+"company-internal": {
+  "type": "stdio",
+  "command": "/usr/local/bin/company-mcp-server",
+  "args": ["--config", "/etc/company/mcp-config.json"],
+  "env": {
+    "COMPANY_API_URL": "https://internal.company.com"
   }
 }
+```
+
+\} }
+
 ```
 
 ### Option 2: Policy-based control with allowlists and denylists
@@ -766,41 +859,46 @@ Instead of taking exclusive control, administrators can allow users to configure
 
 Each entry in the allowlist or denylist can restrict servers in three ways:
 
-1.	**By server name** (`serverName`\): Matches the configured name of the server
-2.	**By command** (`serverCommand`\): Matches the exact command and arguments used to start stdio servers
-3.	**By URL pattern** (`serverUrl`\): Matches remote server URLs with wildcard support
+1.  **By server name** (`serverName`\): Matches the configured name of the server
+2.  **By command** (`serverCommand`\): Matches the exact command and arguments used to start stdio servers
+3.  **By URL pattern** (`serverUrl`\): Matches remote server URLs with wildcard support
 
 **Important**: Each entry must have exactly one of `serverName`, `serverCommand`, or `serverUrl`.
 
 #### Example configuration
 
-```json
-{
-  "allowedMcpServers": [
-    // Allow by server name
-    { "serverName": "github" },
-    { "serverName": "sentry" },
-
-    // Allow by exact command (for stdio servers)
-    { "serverCommand": ["npx", "-y", "@modelcontextprotocol/server-filesystem"] },
-    { "serverCommand": ["python", "/usr/local/bin/approved-server.py"] },
-
-    // Allow by URL pattern (for remote servers)
-    { "serverUrl": "https://mcp.company.com/*" },
-    { "serverUrl": "https://*.internal.corp/*" }
-  ],
-  "deniedMcpServers": [
-    // Block by server name
-    { "serverName": "dangerous-server" },
-
-    // Block by exact command (for stdio servers)
-    { "serverCommand": ["npx", "-y", "unapproved-package"] },
-
-    // Block by URL pattern (for remote servers)
-    { "serverUrl": "https://*.untrusted.com/*" }
-  ]
-}
 ```
+
+json { "allowedMcpServers": \[
+
+```
+// Allow by server name
+{ "serverName": "github" },
+{ "serverName": "sentry" },
+
+// Allow by exact command (for stdio servers)
+{ "serverCommand": ["npx", "-y", "@modelcontextprotocol/server-filesystem"] },
+{ "serverCommand": ["python", "/usr/local/bin/approved-server.py"] },
+
+// Allow by URL pattern (for remote servers)
+{ "serverUrl": "https://mcp.company.com/*" },
+{ "serverUrl": "https://*.internal.corp/*" }
+```
+
+], "deniedMcpServers": \[
+
+```
+// Block by server name
+{ "serverName": "dangerous-server" },
+
+// Block by exact command (for stdio servers)
+{ "serverCommand": ["npx", "-y", "unapproved-package"] },
+
+// Block by URL pattern (for remote servers)
+{ "serverUrl": "https://*.untrusted.com/*" }
+```
+
+\] } \`\`\`
 
 #### How command-based restrictions work
 

@@ -51,8 +51,10 @@ Set up the integration
 ```
 Chrome integration requires a recent version of Claude Code. If you installed using the [native installer](/en/quickstart#step-1-install-claude-code), updates happen automatically. Otherwise, run:
 
-```bash  theme={null}
-claude update
+```
+
+bash theme={null} claude update
+
 ```
 ```
 
@@ -63,8 +65,10 @@ claude update
 ```
 Launch Claude Code with the `--chrome` flag:
 
-```bash  theme={null}
-claude --chrome
+```
+
+bash theme={null} claude --chrome
+
 ```
 ```
 

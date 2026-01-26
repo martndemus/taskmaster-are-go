@@ -180,10 +180,10 @@ Each plugin entry in the `plugins` array describes a plugin and where to find it
 
 ### Required fields
 
-| Field    | Type          | Description                                                                                                                                            |
-|:---------|:--------------|:-------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `name`   | string        | Plugin identifier (kebab-case, no spaces). This is public-facing: users see it when installing (for example, `/plugin install my-plugin@marketplace`). |
-| `source` | string|object | Where to fetch the plugin from (see [Plugin sources](#plugin-sources) below)                                                                           |
+| Field    | Type   | Description                                                                                                                                            |
+|:---------|:-------|:-------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `name`   | string | Plugin identifier (kebab-case, no spaces). This is public-facing: users see it when installing (for example, `/plugin install my-plugin@marketplace`). |
+| `source` | string | object                                                                                                                                                 |
 
 ### Optional plugin fields
 
@@ -204,13 +204,13 @@ Each plugin entry in the `plugins` array describes a plugin and where to find it
 
 **Component configuration fields:**
 
-| Field        | Type          | Description                                      |
-|:-------------|:--------------|:-------------------------------------------------|
-| `commands`   | string|array  | Custom paths to command files or directories     |
-| `agents`     | string|array  | Custom paths to agent files                      |
-| `hooks`      | string|object | Custom hooks configuration or path to hooks file |
-| `mcpServers` | string|object | MCP server configurations or path to MCP config  |
-| `lspServers` | string|object | LSP server configurations or path to LSP config  |
+| Field        | Type   | Description |
+|:-------------|:-------|:------------|
+| `commands`   | string | array       |
+| `agents`     | string | array       |
+| `hooks`      | string | object      |
+| `mcpServers` | string | object      |
+| `lspServers` | string | object      |
 
 Plugin sources
 --------------
