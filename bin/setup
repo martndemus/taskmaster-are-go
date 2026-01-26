@@ -37,33 +37,16 @@ source "$PROJECT_DIR/scripts/ensure-go-bin-path.sh"
 "$PROJECT_DIR/scripts/install-go-tool.sh" "golangci-lint" "github.com/golangci/golangci-lint/cmd/golangci-lint@latest"
 "$PROJECT_DIR/scripts/install-go-tool.sh" "yamlfmt" "github.com/google/yamlfmt/cmd/yamlfmt@latest"
 "$PROJECT_DIR/scripts/install-go-tool.sh" "markdownfmt" "github.com/shurcooL/markdownfmt@latest"
-"$PROJECT_DIR/scripts/install-go-tool.sh" "bd" "github.com/steveyegge/beads/cmd/bd@latest"
 
 # Install shellcheck using shared script
 "$PROJECT_DIR/scripts/install-shellcheck.sh"
 
-# Initialize beads if not already initialized
-if [ ! -d "$PROJECT_DIR/.beads" ]; then
-    echo "Initializing beads..."
-    (cd "$PROJECT_DIR" && bd init --chain)
-    echo "✓ beads initialized"
-else
-    echo "✓ beads already initialized"
-fi
-
-# Install pre-commit hook (beads hooks chain with this)
+# Install pre-commit hook
 echo ""
 echo "Installing pre-commit hook..."
-if [ -f "$PROJECT_DIR/.git/hooks/pre-commit.old" ]; then
-    # beads renamed our hook, update it
-    cp "$PROJECT_DIR/scripts/pre-commit" "$PROJECT_DIR/.git/hooks/pre-commit.old"
-    chmod +x "$PROJECT_DIR/.git/hooks/pre-commit.old"
-    echo "✓ Pre-commit hook updated (chained with beads)"
-else
-    cp "$PROJECT_DIR/scripts/pre-commit" "$PROJECT_DIR/.git/hooks/pre-commit"
-    chmod +x "$PROJECT_DIR/.git/hooks/pre-commit"
-    echo "✓ Pre-commit hook installed"
-fi
+cp "$PROJECT_DIR/scripts/pre-commit" "$PROJECT_DIR/.git/hooks/pre-commit"
+chmod +x "$PROJECT_DIR/.git/hooks/pre-commit"
+echo "✓ Pre-commit hook installed"
 
 echo ""
 echo "Setup complete! All development tools are installed."
