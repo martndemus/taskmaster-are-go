@@ -11,8 +11,8 @@ else
 fi
 
 # Ensure Go bin is in PATH
-# shellcheck source=ensure-go-bin-path.sh
-source "$PROJECT_DIR/scripts/ensure-go-bin-path.sh"
+# shellcheck source=lib/ensure-go-bin-path.sh
+source "$PROJECT_DIR/scripts/lib/ensure-go-bin-path.sh"
 
 # Stash unstaged and untracked files to test only what's being committed
 STASH_NAME="pre-commit-$(date +%s)"

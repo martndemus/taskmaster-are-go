@@ -73,9 +73,17 @@ This installs:
 
 The pre-commit hook is automatically installed by `bin/setup` or when starting a Claude Code session (via `.claude/settings.json` SessionStart hook).
 
+### Shared Library Scripts
+
+The `scripts/lib/` directory contains reusable shell script utilities:
+
+-	`ensure-go-bin-path.sh` - Centralized Go bin PATH management
+-	`install-go-tool.sh` - Reusable Go tool installer
+-	`install-shellcheck.sh` - Cross-platform shellcheck installer
+
 ### Go Tools PATH Setup
 
-The script `scripts/ensure-go-bin-path.sh` provides centralized Go bin path management:
+The script `scripts/lib/ensure-go-bin-path.sh` provides centralized Go bin path management:
 
 -	Checks if `$GOPATH/bin` is already in PATH
 -	Adds it only if needed (avoids duplicates)
@@ -85,12 +93,12 @@ This script is used by:
 
 -	`bin/setup` - Main setup script for development environment
 -	`.claude/hooks/setup-env.sh` - Adds Go bin to Claude Code environment
--	`.claude/hooks/install-tools.sh` - Ensures PATH is set before checking for tools
+-	`scripts/lib/install-go-tool.sh` - Ensures PATH is set before installing tools
 -	`scripts/pre-commit` - Ensures Go tools are available during commit
 
 ### Shellcheck Auto-Installation
 
-A SessionStart hook (`.claude/hooks/install-shellcheck.sh`) automatically installs shellcheck via apt-get on session startup. This runs without sudo, intended for container/codespace environments where the user has direct package management access.
+A SessionStart hook (`.claude/hooks/install-shellcheck.sh`) automatically installs shellcheck via apt-get on session startup. This uses the shared `scripts/lib/install-shellcheck.sh` script with `--no-sudo` for container/codespace environments where the user has direct package management access.
 
 To install manually:
 

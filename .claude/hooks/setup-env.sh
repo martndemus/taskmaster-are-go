@@ -4,7 +4,7 @@
 # This ensures Go tools installed via 'go install' are available
 
 if [ -n "$CLAUDE_ENV_FILE" ] && [ -n "$CLAUDE_PROJECT_DIR" ]; then
-  "$CLAUDE_PROJECT_DIR/scripts/ensure-go-bin-path.sh" --export >> "$CLAUDE_ENV_FILE"
+  "$CLAUDE_PROJECT_DIR/scripts/lib/ensure-go-bin-path.sh" --export >> "$CLAUDE_ENV_FILE"
 fi
 
 exit 0
