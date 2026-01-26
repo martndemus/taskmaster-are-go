@@ -56,22 +56,22 @@ This project includes a pre-commit hook that runs before each commit to ensure c
 
 ### Required Tools
 
-Install the following tools before committing:
+Run the setup script to install all required tools:
 
 ```bash
-# shellcheck - auto-installed via SessionStart hook in Claude Code sessions
-# For manual installation:
-# Ubuntu/Debian: apt install shellcheck
-# macOS: brew install shellcheck
-
-go install github.com/golangci/golangci-lint/cmd/golangci-lint@latest
-go install github.com/google/yamlfmt/cmd/yamlfmt@latest
-go install github.com/shurcooL/markdownfmt@latest
+bin/setup
 ```
+
+This installs:
+
+-	golangci-lint
+-	yamlfmt
+-	markdownfmt
+-	shellcheck
 
 ### Installation
 
-The pre-commit hook is automatically installed when starting a Claude Code session (via `.claude/settings.json` SessionStart hook).
+The pre-commit hook is automatically installed by `bin/setup` or when starting a Claude Code session (via `.claude/settings.json` SessionStart hook).
 
 ### Go Tools PATH Setup
 
@@ -83,6 +83,7 @@ The script `scripts/ensure-go-bin-path.sh` provides centralized Go bin path mana
 
 This script is used by:
 
+-	`bin/setup` - Main setup script for development environment
 -	`.claude/hooks/setup-env.sh` - Adds Go bin to Claude Code environment
 -	`.claude/hooks/install-tools.sh` - Ensures PATH is set before checking for tools
 -	`scripts/pre-commit` - Ensures Go tools are available during commit

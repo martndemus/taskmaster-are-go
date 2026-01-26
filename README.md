@@ -8,25 +8,22 @@ Requirements
 
 -	Go 1.21 or later
 
-### Development Tools
-
-For development, install the following Go-based formatters:
-
-```bash
-go install github.com/golangci/golangci-lint/cmd/golangci-lint@latest
-go install github.com/google/yamlfmt/cmd/yamlfmt@latest
-go install github.com/shurcooL/markdownfmt@latest
-```
-
 Setup
 -----
 
-Clone the repository:
+Clone the repository and run the setup script:
 
 ```bash
 git clone https://github.com/martndemus/taskmaster-are-go.git
 cd taskmaster-are-go
+bin/setup
 ```
+
+The setup script will:
+
+-	Verify Go is installed
+-	Install development tools (golangci-lint, yamlfmt, markdownfmt, shellcheck)
+-	Install the pre-commit hook
 
 Running the Server
 ------------------

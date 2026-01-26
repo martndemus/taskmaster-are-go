@@ -1,0 +1,108 @@
+#!/bin/bash
+
+# Setup script for development environment
+# Ensures Go is installed and installs all required development tools
+
+set -e
+
+# Get the project root directory
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+PROJECT_DIR="$(cd "$SCRIPT_DIR/.." && pwd)"
+
+echo "Setting up development environment..."
+echo ""
+
+# Check if Go is installed
+if ! command -v go &> /dev/null; then
+    echo "Error: Go is not installed." >&2
+    echo "" >&2
+    echo "Please install Go from: https://go.dev/doc/install" >&2
+    echo "" >&2
+    echo "On macOS with Homebrew:" >&2
+    echo "  brew install go" >&2
+    echo "" >&2
+    echo "On Ubuntu/Debian:" >&2
+    echo "  sudo apt-get install golang-go" >&2
+    echo "" >&2
+    exit 1
+fi
+
+echo "✓ Go is installed ($(go version | cut -d' ' -f3))"
+
+# Ensure Go bin is in PATH
+# shellcheck source=../scripts/ensure-go-bin-path.sh
+source "$PROJECT_DIR/scripts/ensure-go-bin-path.sh"
+
+# Install Go tools
+install_go_tool() {
+    local tool_name="$1"
+    local install_path="$2"
+
+    if command -v "$tool_name" &> /dev/null; then
+        echo "✓ $tool_name is already installed"
+    else
+        echo "Installing $tool_name..."
+        go install "$install_path"
+        if command -v "$tool_name" &> /dev/null; then
+            echo "✓ $tool_name installed successfully"
+        else
+            echo "Error: Failed to install $tool_name" >&2
+            exit 1
+        fi
+    fi
+}
+
+install_go_tool "golangci-lint" "github.com/golangci/golangci-lint/cmd/golangci-lint@latest"
+install_go_tool "yamlfmt" "github.com/google/yamlfmt/cmd/yamlfmt@latest"
+install_go_tool "markdownfmt" "github.com/shurcooL/markdownfmt@latest"
+
+# Install shellcheck
+install_shellcheck() {
+    if command -v shellcheck &> /dev/null; then
+        echo "✓ shellcheck is already installed"
+        return 0
+    fi
+
+    echo "Installing shellcheck..."
+
+    # Try apt-get (for Ubuntu/Debian/containers)
+    if command -v apt-get &> /dev/null; then
+        if apt-get update -qq 2>/dev/null && apt-get install -y -qq shellcheck 2>/dev/null; then
+            echo "✓ shellcheck installed successfully via apt-get"
+            return 0
+        fi
+        # Try with sudo if without didn't work
+        if sudo apt-get update -qq 2>/dev/null && sudo apt-get install -y -qq shellcheck 2>/dev/null; then
+            echo "✓ shellcheck installed successfully via apt-get (sudo)"
+            return 0
+        fi
+    fi
+
+    # Try brew (for macOS)
+    if command -v brew &> /dev/null; then
+        if brew install shellcheck 2>/dev/null; then
+            echo "✓ shellcheck installed successfully via Homebrew"
+            return 0
+        fi
+    fi
+
+    echo "Error: Could not install shellcheck automatically." >&2
+    echo "" >&2
+    echo "Please install shellcheck manually:" >&2
+    echo "  macOS: brew install shellcheck" >&2
+    echo "  Ubuntu/Debian: sudo apt-get install shellcheck" >&2
+    echo "" >&2
+    exit 1
+}
+
+install_shellcheck
+
+# Install pre-commit hook
+echo ""
+echo "Installing pre-commit hook..."
+cp "$PROJECT_DIR/scripts/pre-commit" "$PROJECT_DIR/.git/hooks/pre-commit"
+chmod +x "$PROJECT_DIR/.git/hooks/pre-commit"
+echo "✓ Pre-commit hook installed"
+
+echo ""
+echo "Setup complete! All development tools are installed."
