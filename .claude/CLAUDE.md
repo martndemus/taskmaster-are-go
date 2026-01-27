@@ -15,6 +15,11 @@ This is a Go web server project with a healthcheck endpoint. The server responds
 -	Go (net/http standard library)
 -	No external dependencies
 
+Handlers File Layout
+--------------------
+
+Handlers live in `internal/app/handlers/<name>/` with each handler in its own package. Each package exports a `Handler` function and includes tests. Routes are registered in `internal/app/router.go`.
+
 TDD Workflow
 ------------
 
