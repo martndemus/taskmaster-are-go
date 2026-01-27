@@ -121,6 +121,7 @@ This script is used by:
 
 -	`bin/setup` - Main setup script for development environment
 -	`.claude/hooks/setup-env.sh` - Adds Go bin to Claude Code environment
+-	`.claude/hooks/go-lint-hook.sh` - Go lint/test hook for Claude Code
 -	`scripts/lib/install-go-tool.sh` - Ensures PATH is set before installing tools
 -	`scripts/git-hooks/pre-commit` - Ensures Go tools are available during commit
 
@@ -135,6 +136,29 @@ ln -sf ../../scripts/git-hooks/pre-commit .git/hooks/pre-commit
 ```bash
 ./scripts/git-hooks/pre-commit
 ```
+
+Go Lint Hook (Claude Code)
+--------------------------
+
+This project includes a Claude Code PostToolUse hook that automatically runs on `.go` file changes.
+
+### What it does
+
+When Claude writes or edits a `.go` file, the hook automatically:
+
+1.	**Formats**: Runs `golangci-lint fmt` on the package
+2.	**Lints**: Runs `golangci-lint run` on the package
+3.	**Tests**: Runs `go test -v -race` on the package
+
+### Feedback to Claude
+
+-	**Lint failures**: Claude receives the lint errors and is prompted to fix them
+-	**Test failures**: Claude receives the test output and is prompted to fix them
+-	**All passed**: Claude receives a short confirmation message
+
+### Configuration
+
+The hook is configured in `.claude/settings.json` under `PostToolUse` and implemented in `.claude/hooks/go-lint-hook.sh`.
 
 Landing the Plane (Session Completion)
 --------------------------------------
