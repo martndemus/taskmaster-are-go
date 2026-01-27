@@ -1,4 +1,4 @@
-package app
+package healthcheck
 
 import (
 	"net/http"
@@ -13,7 +13,7 @@ func TestHealthcheckReturns200OK(t *testing.T) {
 	}
 
 	rr := httptest.NewRecorder()
-	handler := http.HandlerFunc(HealthcheckHandler)
+	handler := http.HandlerFunc(Handler)
 
 	handler.ServeHTTP(rr, req)
 

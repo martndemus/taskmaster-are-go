@@ -1,4 +1,4 @@
-package app
+package dashboard
 
 import (
 	"net/http"
@@ -8,14 +8,14 @@ import (
 	u "taskmaster-are-go/internal/testutil"
 )
 
-func TestRootReturns200(t *testing.T) {
+func TestDashboardReturns200(t *testing.T) {
 	req, err := http.NewRequest("GET", "/", nil)
 	if err != nil {
 		t.Fatal(err)
 	}
 
 	rr := httptest.NewRecorder()
-	handler := http.HandlerFunc(RootHandler)
+	handler := http.HandlerFunc(Handler)
 
 	handler.ServeHTTP(rr, req)
 
@@ -24,14 +24,14 @@ func TestRootReturns200(t *testing.T) {
 	}
 }
 
-func TestRootReturnsHTMLContent(t *testing.T) {
+func TestDashboardReturnsHTMLContent(t *testing.T) {
 	req, err := http.NewRequest("GET", "/", nil)
 	if err != nil {
 		t.Fatal(err)
 	}
 
 	rr := httptest.NewRecorder()
-	handler := http.HandlerFunc(RootHandler)
+	handler := http.HandlerFunc(Handler)
 
 	handler.ServeHTTP(rr, req)
 
@@ -47,8 +47,8 @@ func TestRootReturnsHTMLContent(t *testing.T) {
 	}
 }
 
-func TestRootContainsLinkToNewTask(t *testing.T) {
-	rr := u.HTTPGet(t, http.HandlerFunc(RootHandler), "/")
+func TestDashboardContainsLinkToNewTask(t *testing.T) {
+	rr := u.HTTPGet(t, http.HandlerFunc(Handler), "/")
 	u.ExpectStatus(t, rr, http.StatusOK)
 	u.ExpectHeader(t, rr, "Content-Type", "text/html")
 

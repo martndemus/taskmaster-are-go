@@ -1,13 +1,13 @@
-// Package app provides the HTTP handlers and router for the application.
-package app
+// Package dashboard provides the dashboard/home page handler.
+package dashboard
 
 import (
 	"log"
 	"net/http"
 )
 
-// RootHandler handles requests to the home page.
-func RootHandler(w http.ResponseWriter, r *http.Request) {
+// Handler handles requests to the home page.
+func Handler(w http.ResponseWriter, r *http.Request) {
 	w.Header().Set("Content-Type", "text/html")
 	w.WriteHeader(http.StatusOK)
 	if _, err := w.Write([]byte(`<html><body>Welcome<a href="/tasks/new">New Task</a></body></html>`)); err != nil {
