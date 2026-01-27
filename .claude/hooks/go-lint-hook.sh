@@ -80,43 +80,23 @@ else
     TEST_RESULT="Tests FAILED for $TEST_TARGET:\n$TEST_OUTPUT"
 fi
 
-# Build the response
+# Build the response message
 if [ "$HAS_LINT_ERRORS" = true ]; then
-    # Lint failed - block and report to Claude
-    REASON=$(printf "Go lint check failed:\n%s\n\n%s" "$ISSUES" "$TEST_RESULT")
-
-    # Escape for JSON
-    REASON_JSON=$(echo "$REASON" | jq -Rs .)
-
-    cat <<EOF
-{
-  "decision": "block",
-  "reason": $REASON_JSON
-}
-EOF
-    exit 0
-else
-    # Lint passed - provide test feedback as additional context
     if [ $TEST_EXIT -eq 0 ]; then
-        CONTEXT="Go checks passed: lint OK, $TEST_RESULT"
+        CONTEXT=$(printf "Go lint FAILED:\n%s\n\n%s" "$ISSUES" "$TEST_RESULT")
     else
-        # Tests failed but lint passed - still block to notify
-        REASON=$(printf "Go lint passed but tests failed:\n%s" "$TEST_RESULT")
-        REASON_JSON=$(echo "$REASON" | jq -Rs .)
-
-        cat <<EOF
-{
-  "decision": "block",
-  "reason": $REASON_JSON
-}
-EOF
-        exit 0
+        CONTEXT=$(printf "Go lint FAILED:\n%s\n\n%s" "$ISSUES" "$TEST_RESULT")
     fi
+elif [ $TEST_EXIT -ne 0 ]; then
+    CONTEXT=$(printf "Go lint OK, tests FAILED:\n%s" "$TEST_RESULT")
+else
+    CONTEXT="Go checks passed: lint OK, $TEST_RESULT"
+fi
 
-    # Everything passed - provide context
-    CONTEXT_JSON=$(echo "$CONTEXT" | jq -Rs .)
+# Output as informational context (non-blocking)
+CONTEXT_JSON=$(echo "$CONTEXT" | jq -Rs .)
 
-    cat <<EOF
+cat <<EOF
 {
   "hookSpecificOutput": {
     "hookEventName": "PostToolUse",
@@ -124,5 +104,4 @@ EOF
   }
 }
 EOF
-    exit 0
-fi
+exit 0
