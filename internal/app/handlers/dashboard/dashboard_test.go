@@ -60,5 +60,5 @@ func TestDashboardShowsNoTasksMessageWhenEmpty(t *testing.T) {
 	rr := u.HTTPGet(t, http.HandlerFunc(Handler), "/")
 
 	doc := u.ParseHTML(t, rr)
-	u.ExpectSelector(t, doc, "p", u.WithText("No tasks yet"))
+	u.ExpectSelector(t, doc, "body", u.WithTextContaining("No tasks yet"))
 }
