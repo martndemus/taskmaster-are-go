@@ -23,6 +23,7 @@ Tests should exercise code as a user would. Focus on behavior, not implementatio
 -	Find headings, links, buttons by accessible role
 -	Use user-visible text, not CSS classes or test IDs
 -	Query the DOM as a screen reader or user would
+-	See [ADR-0001](../../../docs/ADL/0001-user-centered-http-integration-testing.md) for project-specific HTTP testing patterns
 
 **For other code:**
 
