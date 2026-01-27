@@ -121,6 +121,7 @@ This script is used by:
 
 -	`bin/setup` - Main setup script for development environment
 -	`.claude/hooks/setup-env.sh` - Adds Go bin to Claude Code environment
+-	`.claude/hooks/go-lint-hook.sh` - Go lint/test hook for Claude Code
 -	`scripts/lib/install-go-tool.sh` - Ensures PATH is set before installing tools
 -	`scripts/git-hooks/pre-commit` - Ensures Go tools are available during commit
 
@@ -135,6 +136,11 @@ ln -sf ../../scripts/git-hooks/pre-commit .git/hooks/pre-commit
 ```bash
 ./scripts/git-hooks/pre-commit
 ```
+
+Go Lint Hook (Claude Code)
+--------------------------
+
+A PostToolUse hook (`.claude/hooks/go-lint-hook.sh`) runs automatically when `.go` files are written or edited. It formats, lints, and tests the package, providing feedback to Claude.
 
 Landing the Plane (Session Completion)
 --------------------------------------
