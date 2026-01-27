@@ -18,34 +18,7 @@ This is a Go web server project with a healthcheck endpoint. The server responds
 Handlers File Layout
 --------------------
 
-HTTP handlers are organized in `internal/app/handlers/` with one subdirectory per handler:
-
-```
-internal/app/
-├── router.go                    # Route definitions
-└── handlers/
-    ├── dashboard/
-    │   ├── dashboard.go         # Handler implementation
-    │   └── dashboard_test.go    # Handler tests
-    └── healthcheck/
-        ├── healthcheck.go
-        └── healthcheck_test.go
-```
-
-### Conventions
-
--	Each handler has its own package under `internal/app/handlers/<name>/`
--	The package name matches the directory name (e.g., `package healthcheck`\)
--	The main handler function is exported as `Handler`
--	Tests live alongside the implementation in `<name>_test.go`
--	Routes are registered in `internal/app/router.go` by importing handler packages
-
-### Adding a New Handler
-
-1.	Create a new directory: `internal/app/handlers/<name>/`
-2.	Create `<name>.go` with `package <name>` and a `Handler` function
-3.	Create `<name>_test.go` with tests
-4.	Register the route in `internal/app/router.go`
+Handlers live in `internal/app/handlers/<name>/` with each handler in its own package. Each package exports a `Handler` function and includes tests. Routes are registered in `internal/app/router.go`.
 
 TDD Workflow
 ------------
