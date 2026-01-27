@@ -55,3 +55,10 @@ func TestDashboardContainsLinkToNewTask(t *testing.T) {
 	doc := u.ParseHTML(t, rr)
 	u.ExpectSelector(t, doc, `a[href="/tasks/new"]`)
 }
+
+func TestDashboardShowsNoTasksMessageWhenEmpty(t *testing.T) {
+	rr := u.HTTPGet(t, http.HandlerFunc(Handler), "/")
+
+	doc := u.ParseHTML(t, rr)
+	u.ExpectSelector(t, doc, "p", u.WithText("No tasks yet"))
+}
