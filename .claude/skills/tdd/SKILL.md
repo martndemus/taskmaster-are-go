@@ -58,18 +58,15 @@ The distinction: assert on observable outcomes (a record exists, a value changed
 
 ### Test Structure
 
-Follow Arrange-Act-Assert order:
+Follow Arrange-Act-Assert order. Use whitespace to separate phases visually—do not add literal `// Arrange`, `// Act`, `// Assert` comments:
 
 ```
 func TestUserCreation(t *testing.T) {
-    // Arrange - set up preconditions
     repo := NewInMemoryUserRepo()
     service := NewUserService(repo)
 
-    // Act - perform the action under test
     err := service.CreateUser("alice")
 
-    // Assert - verify the outcome
     if err != nil {
         t.Fatalf("unexpected error: %v", err)
     }
@@ -97,9 +94,19 @@ Each test should verify one behavior or aspect:
 Implementation: Red-Green-Refactor
 ----------------------------------
 
+### One Test at a Time
+
+Write exactly one failing test, make it pass, then write the next test. Never write multiple tests before implementing.
+
+This ensures:
+
+-	Each test drives a specific piece of implementation
+-	You always know which test you're making pass
+-	The codebase stays in a working state
+
 ### Red Phase
 
-1.	Write a test that fails
+1.	Write a single test that fails
 2.	Run the test to confirm it fails
 3.	The failure must be because the feature is not implemented, not because of a typo or syntax error
 4.	The test should fail with a clear assertion failure
@@ -136,3 +143,5 @@ Common Mistakes to Avoid
 4.	**Mock verification** - Assert on state, not on method calls
 5.	**Skipping the red phase** - Confirm the test fails before implementing
 6.	**Over-implementing** - Stop when the test passes, even if the code seems incomplete
+7.	**Multiple tests at once** - Write one test, make it pass, then write the next
+8.	**Verbose comments** - Don't add `// Arrange`, `// Act`, `// Assert` comments; use whitespace
