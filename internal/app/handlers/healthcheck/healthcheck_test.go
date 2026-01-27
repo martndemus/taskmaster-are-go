@@ -22,7 +22,7 @@ func TestHealthcheckReturns200OK(t *testing.T) {
 		t.Errorf("handler returned wrong status code: got %v want %v", status, http.StatusOK)
 	}
 
-	expected := "OK"
+	expected := "healthy"
 	if rr.Body.String() != expected {
 		t.Errorf("handler returned unexpected body: got %v want %v", rr.Body.String(), expected)
 	}
@@ -56,8 +56,8 @@ func TestHealthcheckReturnsJSONWhenRequested(t *testing.T) {
 		t.Errorf("handler returned invalid JSON: %v", err)
 	}
 
-	if response.Status != "ok" {
-		t.Errorf("handler returned wrong status: got %v want %v", response.Status, "ok")
+	if response.Status != "healthy" {
+		t.Errorf("handler returned wrong status: got %v want %v", response.Status, "healthy")
 	}
 }
 
@@ -82,7 +82,7 @@ func TestHealthcheckReturnsHTMLWhenRequested(t *testing.T) {
 		t.Errorf("handler returned wrong content type: got %v want %v", contentType, "text/html")
 	}
 
-	expected := "<!DOCTYPE html><html><head><title>Health Check</title></head><body><h1>OK</h1></body></html>"
+	expected := "<!DOCTYPE html><html><head><title>Health Check</title></head><body><h1>healthy</h1></body></html>"
 	if rr.Body.String() != expected {
 		t.Errorf("handler returned unexpected body: got %v want %v", rr.Body.String(), expected)
 	}
