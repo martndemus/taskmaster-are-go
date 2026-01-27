@@ -140,25 +140,7 @@ ln -sf ../../scripts/git-hooks/pre-commit .git/hooks/pre-commit
 Go Lint Hook (Claude Code)
 --------------------------
 
-This project includes a Claude Code PostToolUse hook that automatically runs on `.go` file changes.
-
-### What it does
-
-When Claude writes or edits a `.go` file, the hook automatically:
-
-1.	**Formats**: Runs `golangci-lint fmt` on the package
-2.	**Lints**: Runs `golangci-lint run` on the package
-3.	**Tests**: Runs `go test -v -race` on the package
-
-### Feedback to Claude
-
--	**Lint failures**: Claude receives the lint errors and is prompted to fix them
--	**Test failures**: Claude receives the test output and is prompted to fix them
--	**All passed**: Claude receives a short confirmation message
-
-### Configuration
-
-The hook is configured in `.claude/settings.json` under `PostToolUse` and implemented in `.claude/hooks/go-lint-hook.sh`.
+A PostToolUse hook (`.claude/hooks/go-lint-hook.sh`) runs automatically when `.go` files are written or edited. It formats, lints, and tests the package, providing feedback to Claude.
 
 Landing the Plane (Session Completion)
 --------------------------------------
